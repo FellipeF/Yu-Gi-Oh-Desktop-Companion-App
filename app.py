@@ -42,6 +42,7 @@ from utils.resource_path import resource_path
 from pathlib import Path
 from services.card_search_service import CardSearchService
 from services.app_update import AppUpdater
+from utils.screen_utils import set_window_icon, center_screen
 
 class App(tk.Tk):
     def __init__(self):
@@ -52,7 +53,7 @@ class App(tk.Tk):
 
         self.withdraw() #Prevents screen showing up before setting up configuration
 
-        self.iconbitmap(resource_path("icon.ico"))
+        set_window_icon(self, default=True) #Toplevel uses default icon
         self.start_app_and_configure()
         self.create_header()
         self.create_main_container()
@@ -86,7 +87,7 @@ class App(tk.Tk):
         style = ttk.Style()
         style.theme_use("alt")
 
-        self.center_screen()
+        center_screen(self, self.app_width, self.app_height)
 
     def detect_os_language(self) -> str:
         try:
@@ -103,22 +104,6 @@ class App(tk.Tk):
             return "pt"
 
         return "en"
-
-    def center_screen(self):
-        screen_width = self.winfo_screenwidth()
-        screen_height = self.winfo_screenheight()
-        x = (screen_width // 2) - (self.app_width // 2)
-        y = (screen_height // 2) - (self.app_height // 2)
-        self.geometry(f"{self.app_width}x{self.app_height}+{x}+{y}")
-
-    def center_window(self, window, width, height):
-        # For the toplevel new cards window
-        screen_width = self.winfo_screenwidth()
-        screen_height = self.winfo_screenheight()
-        x = (screen_width // 2) - (width // 2)
-        y = (screen_height // 2) - (height // 2)
-
-        window.geometry(f"{width}x{height}+{x}+{y}")
 
     def create_header(self):
         header = tk.Frame(self)
@@ -334,6 +319,7 @@ class App(tk.Tk):
 
     def show_new_cards_window(self, cards, total_count, all_ids):
         window = tk.Toplevel(self)
+        window.withdraw()
         window.title(self.t("new_cards_added"))
         window.resizable(False, False)
 
@@ -342,8 +328,6 @@ class App(tk.Tk):
         columns = 4
         thumb_width = 150
         thumb_height = 222
-
-        self.center_window(window, width, height)
 
         tk.Label(
             window,
@@ -491,6 +475,8 @@ class App(tk.Tk):
         close_button.config(command=on_close)
 
         window.transient(self)
+        center_screen(window, width, height)
+        window.deiconify()
         window.focus()
 
     def check_app_update(self):
@@ -513,7 +499,7 @@ class App(tk.Tk):
         modal = tk.Toplevel(self)
         modal.title(self.t("update_available_title"))
 
-        self.center_window(modal, 700, 600)
+        center_screen(modal, 700, 550)
         modal.resizable(False, False)
 
         tk.Label(
@@ -596,7 +582,7 @@ class App(tk.Tk):
             self.after(0, lambda: self.download_finished(save_path))
 
         except Exception as e:
-            self.after(0, lambda: self.download_failed(e))
+            self.after(0, lambda error=e: self.download_failed(error))
 
     def update_download_progress(self, progress):
         if self.loading_dialog:
@@ -714,7 +700,7 @@ class App(tk.Tk):
                 populate_cards(lang)
                 self.after(0, lambda: self.finish_language_change(lang, previous_frame))
             except Exception as e:
-                self.after(0, lambda: self.handle_language_change_error(e, previous_frame))
+                self.after(0, lambda error=e: self.handle_language_change_error(error, previous_frame))
 
     def finish_language_change(self, lang, previous_frame):
         self.current_language = lang
@@ -776,23 +762,22 @@ class App(tk.Tk):
             return
 
         modal = tk.Toplevel(self)
+        modal.withdraw() # To prevent window from being created and then resized/centered
+
         modal.title(f"{self.t('changelog')} {version}")
         modal.resizable(False, False)
-
-        self.center_window(modal, 700, 550)
+        modal.transient(self)
 
         tk.Label(modal, text=f"{self.t('changelog')} {version}", font=("Arial", 15, "bold")).pack(pady=15)
-
-        buttons_frame = tk.Frame(modal)
-        buttons_frame.pack(side="bottom", fill="x", pady=(5, 15))
-        tk.Button(buttons_frame, text=self.t("close"), command=modal.destroy, width=12).pack()
+        tk.Button(modal, text=self.t("close"), command=modal.destroy, width=12).pack(side="bottom", pady=(0,15))
 
         html_container = tk.Frame(modal)
         html_container.pack(side="top", fill="both", expand=True, padx=15, pady=(0, 10))
         html_frame = HtmlFrame(html_container, messages_enabled=False)
 
-        html_frame.pack(fill="both", expand=True)
         html_frame.load_html(changelog or "")
+        html_frame.pack(fill="both", expand=True)
 
-        modal.transient(self)
+        center_screen(modal, 700, 550)
 
+        modal.deiconify()

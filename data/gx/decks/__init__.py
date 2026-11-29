@@ -6,6 +6,7 @@ from data.gx.decks.beauregard import BEAUREGARD_DECKS
 from data.gx.decks.camula import CAMULA_DECKS
 from data.gx.decks.chazz_princeton import CHAZZ_PRINCETON_DECKS
 from data.gx.decks.chumley_huffington import CHUMLEY_HUFFINGTON_DECKS
+from data.gx.decks.fonda_fontaine import FONDA_FONTAINE_DECKS
 from data.gx.decks.ishiki_erishi import ISHIKI_ERISHI_DECKS
 from data.gx.decks.jasmine import JASMINE_DECKS
 from data.gx.decks.jean_louis_bonaparte import JEAN_LOUIS_BONAPARTE_DECKS
@@ -54,6 +55,7 @@ LIST_OF_DECKS_GX = {
     "chumley_huffington": CHUMLEY_HUFFINGTON_DECKS,
     "chazz_princeton": CHAZZ_PRINCETON_DECKS,
     "tania": TANIA_DECKS,
+    "fonda_fontaine": FONDA_FONTAINE_DECKS,
 }
 
 __all__ = ["LIST_OF_DECKS_GX"]

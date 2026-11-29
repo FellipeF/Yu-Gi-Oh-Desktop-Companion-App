@@ -787,6 +787,68 @@ DUELISTS_DECKS_KEYS_GX = {
             "pt": "Oz - Amizade de Feras",
         },
     },
+    "fonda_fontaine": {
+        "duel_academy": {
+            "en": "Duel Academy",
+            "pt": "Academia de Duelo",
+        },
+        "take_your_vitamins": {
+            "en": "Take Your Vitamins",
+            "pt": "Tome Suas Vitaminas",
+        },
+        "stay_healthy": {
+            "en": "Stay Healthy",
+            "pt": "Fique Saudável",
+        },
+        "cutie": {
+            "en": "Cutie",
+            "pt": "Fofura",
+        },
+        "fairy_exam": {
+            "en": "Fairy Exam",
+            "pt": "Exame de Fada",
+        },
+        "fairy_treatment": {
+            "en": "Fairy Treatment",
+            "pt": "Tratamento de Fada",
+        },
+        "fairy_operation": {
+            "en": "Fairy Operation",
+            "pt": "Operação de Fada",
+        },
+        "recipe_of_love": {
+            "en": "Recipe of Love",
+            "pt": "Receita do Amor",
+        },
+        "one_hit_nurse": {
+            "en": "One-Hit Nurse",
+            "pt": "Enfermeira de Um Acerto",
+        },
+        "collision_nurse": {
+            "en": "Collision Nurse",
+            "pt": "Enfermeira de Colisão",
+        },
+        "shocking_nurse": {
+            "en": "Shocking Nurse",
+            "pt": "Enfermeira Chocante",
+        },
+        "bombardment_nurse": {
+            "en": "Bombardment Nurse",
+            "pt": "Enfermeira Bombardeante",
+        },
+        "painful_treatment": {
+            "en": "Painful Treatment",
+            "pt": "Tratamento Doloroso",
+        },
+        "severe_treatment": {
+            "en": "Severe Treatment",
+            "pt": "Tratamento Severo",
+        },
+        "deadly_treatment": {
+            "en": "Deadly Treatment",
+            "pt": "Tratamento Mortal",
+        },
+    },
     "ishiki_erishi": {
         "gravekeeper": {
             "en": "Gravekeeper",

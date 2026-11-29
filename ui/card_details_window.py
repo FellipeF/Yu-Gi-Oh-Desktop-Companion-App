@@ -2,12 +2,17 @@ import tkinter as tk
 
 from config import CARD_WIDTH, CARD_HEIGHT
 from database.queries import get_card_details
+from utils.screen_utils import center_screen
+from ui.link_markers import LinkMarkers
 
 class CardDetailsWindow(tk.Toplevel):
+    WINDOW_WIDTH = 560
+    CONTENT_PADDING = 12
+
     def __init__(self, controller, card_id: int):
         """Controls window that is displayed when "show cards details" button is pressed. Since the button is disabled when
         there's no TCG correspondence, no need to check here if card exists in the API or not."""
-        super().__init__()
+        super().__init__(controller)
         self.withdraw()
 
         self.controller = controller
@@ -18,8 +23,14 @@ class CardDetailsWindow(tk.Toplevel):
 
         self.resizable(False, False)
 
-        self.name_label = tk.Label(self, font=("Arial", 16, "bold"))
-        self.name_label.pack(pady=(10, 6), padx=12)
+        self.name_label = tk.Label(
+            self,
+            font=("Arial", 16, "bold"),
+            wraplength=self.WINDOW_WIDTH - 2 * self.CONTENT_PADDING,
+            justify="center"
+        )
+
+        self.name_label.pack(pady=(10, 6), padx=self.CONTENT_PADDING, fill="x")
 
         self.subtitle_label = tk.Label(self, font=("Tahoma", 11))
         self.subtitle_label.pack(pady=(0, 6))
@@ -31,11 +42,35 @@ class CardDetailsWindow(tk.Toplevel):
         self.image_label = tk.Label(img_container, text="", anchor="center")
         self.image_label.pack(fill="both", expand=True)
 
-        self.type_label = tk.Label(self, font=("Tahoma", 11, "bold"), anchor="w", justify="left")
-        self.type_label.pack(fill="x", padx=12, pady=(0,4))
+        self.card_info_frame = tk.Frame(self)
+        self.card_info_frame.pack(fill="x", padx=self.CONTENT_PADDING, pady=(4, 10))
 
-        self.description_label = tk.Label(self, wraplength=520, justify="left", anchor="w", font=("Tahoma", 12))
-        self.description_label.pack(padx=12, pady=(0, 12), fill="x")
+        self.card_id_label = tk.Label(self.card_info_frame, font=("Tahoma", 10), fg="#666666")
+        self.card_id_label.pack(side="left")
+
+        self.copy_id_button = tk.Button(
+            self.card_info_frame,
+            font=("Tahoma", 10),
+            command=self.copy_card_id,
+            cursor="hand2"
+        )
+
+        self.copy_id_button.pack(side="right")
+
+        self.type_label = tk.Label(self, font=("Tahoma", 11, "bold"), anchor="w", justify="left")
+        self.type_label.pack(fill="x", padx=self.CONTENT_PADDING, pady=(0,4))
+
+        self.pendulum_label = tk.Label(self, font=("Tahoma", 11, "bold"), fg="#245a9b", justify="center")
+
+        self.description_label = tk.Label(
+            self,
+            wraplength=self.WINDOW_WIDTH - 2 * self.CONTENT_PADDING,
+            justify="left",
+            anchor="w",
+            font=("Tahoma", 12)
+        )
+
+        self.description_label.pack(padx=self.CONTENT_PADDING, pady=(0, 12), fill="x")
 
         self.copy_description_button = tk.Button(
             self,
@@ -45,19 +80,21 @@ class CardDetailsWindow(tk.Toplevel):
             cursor="hand2"
         )
 
-        self.copy_description_button.pack(anchor="e", padx=12, pady=(0,10))
+        self.copy_description_button.pack(anchor="e", padx=self.CONTENT_PADDING, pady=(0,10))
 
         self.stats_label = tk.Label(self, font=("Arial", 12, "bold"), anchor="e", justify="right")
-        self.stats_label.pack(fill="x", padx=12, pady=(0,10))
+        self.stats_label.pack(fill="x", padx=self.CONTENT_PADDING, pady=(0,10))
 
+        self.link_markers_widget = LinkMarkers(self)
+
+        self._copy_after_ids = {}
         self.refresh_ui()
-        self.update_idletasks()
-        self.center_on_screen()
+        center_screen(self, width=self.WINDOW_WIDTH)
         self.deiconify()
 
     def _format_type_line(self, card_type, race):
 
-        if "Spell" in card_type or "Trap" in card_type:
+        if (not card_type or "Spell" in card_type or "Trap" in card_type or "Skill Card" in card_type):
             return ""
 
         subtype = card_type.replace("Monster", "").strip()
@@ -101,8 +138,6 @@ class CardDetailsWindow(tk.Toplevel):
         lang = self.controller.current_language
         row = get_card_details(self.card_id, lang)
 
-        #TODO: Link Markers and Pendulum Scales
-
         (
             card_id,
             name,
@@ -133,14 +168,29 @@ class CardDetailsWindow(tk.Toplevel):
             self._on_image_loaded
         )
 
+        self.card_id_label.config(text=f"ID: {self.formatted_card_id}")
+        self.copy_id_button.config(text=self.controller.t("copy_id"))
+
         type_line = self._format_type_line(card_type, race)
-        self.type_label.config(text=type_line)
+        if type_line:
+            self.type_label.config(text=type_line)
+
+            self.type_label.pack(before=self.description_label, fill="x", padx=self.CONTENT_PADDING, pady=(0,4))
+        else:
+            self.type_label.pack_forget()
 
         self.description_label.config(text=description)
         self.copy_description_button.config(text=self.controller.t("copy_description"))
 
         stats = self._format_stats(card_type, atk, defense, linkval)
-        self.stats_label.config(text=stats)
+        if stats:
+            self.stats_label.config(text=stats)
+            self.stats_label.pack(fill="x", padx=self.CONTENT_PADDING, pady=(0,10))
+        else:
+            self.stats_label.pack_forget()
+
+        self._update_pendulum_scale(card_type, scale)
+        self._update_link_markers(card_type, linkmarkers)
 
     def _format_subtitle(self, attribute, level, card_type, race):
         parts = []
@@ -148,14 +198,22 @@ class CardDetailsWindow(tk.Toplevel):
         if attribute:
             parts.append(self.controller.t(attribute))
 
-        if level:
-            parts.append(f"{level}⭐") #TODO: Different stars for the XYZ monsters
+        if level is not None and "Link" not in card_type:
+            if "XYZ" in card_type.upper():
+                parts.append(f"{self.controller.t('rank')}: {level}")
+            else:
+                parts.append(f"{level}⭐")
 
         if "Spell" in card_type or "Trap" in card_type or "Skill Card" in card_type:
             parts.append(self.controller.t(card_type))
-            parts.append(self.controller.t(race)) #Continuous, quick-play, etc.
+            if race:
+                parts.append(self.controller.t(race)) #Continuous, quick-play, etc.
 
         return " | ".join(parts)
+
+    @property
+    def formatted_card_id(self) -> str:
+        return f"{self.card_id:08d}" #For cards with 0 on the start
 
     def _on_image_loaded(self, card_id, tk_img):
         if not self.winfo_exists():
@@ -171,30 +229,67 @@ class CardDetailsWindow(tk.Toplevel):
         self.image_label.config(image=self.tk_image, text="")
 
     def _on_close(self):
+        for after_id in self._copy_after_ids.values():
+            self.after_cancel(after_id)
+
+        self._copy_after_ids.clear()
         self.tk_image = None
         self.destroy()
 
-    def center_on_screen(self):
-        self.update_idletasks()
-        w = self.winfo_width()
-        h = self.winfo_height()
-        x = (self.winfo_screenwidth() // 2) - (w // 2)
-        y = (self.winfo_screenheight() // 2) - (h // 2)
-        self.geometry(f"{w}x{h}+{x}+{y}")
-
-    def copy_description(self):
-        description= self.description_label.cget("text")
-        if not description:
+    def _copy_to_clipboard(self, value: str, button: tk.Button, copied_key: str, original_key: str) -> None:
+        """Reuses for ID and description. The key indicates what's copied"""
+        if not value:
             return
 
         self.clipboard_clear()
-        self.clipboard_append(description)
+        self.clipboard_append(value)
 
-        self.copy_description_button.config(text=self.controller.t("description_copied"), state="disabled")
-        self.after(2000, self.restore_copy_button)
+        button.config(text=self.controller.t(copied_key), state="disabled")
 
-    def restore_copy_button(self):
-        if not self.winfo_exists():
+        previous_after_id = self._copy_after_ids.pop(button, None)
+        if previous_after_id is not None:
+            self.after_cancel(previous_after_id)
+
+        self._copy_after_ids[button] = self.after(2000, lambda: self._restore_copy_button(button, original_key))
+
+    def _restore_copy_button(self, button: tk.Button, original_key: str) -> None:
+        self._copy_after_ids.pop(button, None)
+
+        if not button.winfo_exists():
             return
 
-        self.copy_description_button.config(text=self.controller.t("copy_description"), state="normal")
+        button.config(text=self.controller.t(original_key), state="normal")
+
+    def copy_description(self) -> None:
+
+        self._copy_to_clipboard(
+            value=self.description_label.cget("text"),
+            button=self.copy_description_button,
+            copied_key="description_copied",
+            original_key="copy_description",
+        )
+
+    def copy_card_id(self) -> None:
+        self._copy_to_clipboard(
+            value=self.formatted_card_id,
+            button=self.copy_id_button,
+            copied_key="id_copied",
+            original_key="copy_id"
+        )
+
+    def _update_pendulum_scale(self, card_type, scale):
+        if "Pendulum" not in card_type or scale is None:
+            self.pendulum_label.pack_forget()
+            return
+
+        self.pendulum_label.config(text=f"{self.controller.t('pendulum_scale')}: {scale}")
+        self.pendulum_label.pack(before=self.description_label, fill="x", padx=self.CONTENT_PADDING, pady=(0 ,8))
+
+    def _update_link_markers(self, card_type: str, linkmarkers: str | None) -> None:
+        if not card_type or "Link" not in card_type:
+            self.link_markers_widget.pack_forget()
+            return
+
+        markers = [marker.strip() for marker in (linkmarkers or "").split(",") if marker.strip()]
+        self.link_markers_widget.set_markers(markers)
+        self.link_markers_widget.pack(before=self.type_label, pady=(4, 8))

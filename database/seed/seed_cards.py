@@ -18,14 +18,8 @@ def _get_database_version(language_code: str) -> tuple[str | None, str | None]:
     """Returns the online dataset version and offline database version from the info file"""
     info = api.read_info_file() or {}
     lang_info = info.get(language_code, {})
-    offline_version = lang_info.get("database_offline_version")
 
-    try:
-        online_version = lang_info.get("database_version")
-    except Exception:
-        online_version = lang_info.get("database_version")
-
-    return online_version, offline_version
+    return lang_info.get("database_version"), lang_info.get("database_offline_version")
 
 def _is_language_already_seeded(cursor, language_code: str) -> bool:
     """Check if at least one translation row already exists """

@@ -26,6 +26,7 @@ DUELISTS_GX = [
     ("chumley_huffington", "images/duelists/gx/chumley_huffington.png", "gx"),
     ("chazz_princeton", "images/duelists/gx/chazz_princeton.png", "gx"),
     ("tania", "images/duelists/gx/tania.png", "gx"),
+    ("fonda_fontaine", "images/duelists/gx/fonda_fontaine.png", "gx"),
     # =========================
     # TODO: Below
     # =========================
@@ -54,7 +55,6 @@ DUELISTS_GX = [
     ("zure_knight_of_dark_world", "images/duelists/duelist_placeholder.png", "gx"),
     ("yusuke_fujiwara", "images/duelists/duelist_placeholder.png", "gx"),
     ("nightshroud", "images/duelists/duelist_placeholder.png", "gx"),
-    ("fonda_fontaine", "images/duelists/duelist_placeholder.png", "gx"),
     ("sartyr", "images/duelists/duelist_placeholder.png", "gx"),
     ("raizou_mototani", "images/duelists/duelist_placeholder.png", "gx"),
     ("harrington_rosewood", "images/duelists/duelist_placeholder.png", "gx"),
