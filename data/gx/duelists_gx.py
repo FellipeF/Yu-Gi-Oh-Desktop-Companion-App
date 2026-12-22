@@ -60,7 +60,6 @@ DUELISTS_GX = [
     ("harrington_rosewood", "images/duelists/duelist_placeholder.png", "gx"),
     ("brier", "images/duelists/duelist_placeholder.png", "gx"),
     ("dimitri", "images/duelists/duelist_placeholder.png", "gx"),
-    ("belowski", "images/duelists/duelist_placeholder.png", "gx"),
     ("reginald_van_howel", "images/duelists/duelist_placeholder.png", "gx"),
     ("missy", "images/duelists/duelist_placeholder.png", "gx"),
     ("neo_spacian_dark_panther", "images/duelists/duelist_placeholder.png", "gx"),

@@ -2,6 +2,7 @@ from data.other_duelists.decks.alien_of_light import ALIEN_OF_LIGHT_DECK
 from data.other_duelists.decks.anger_mask import ANGER_MASK_DECKS
 from data.other_duelists.decks.anubis import ANUBIS_DECK
 from data.other_duelists.decks.arthur import ARTHUR_DECKS
+from data.other_duelists.decks.belowski import BELOWSKI_DECK
 from data.other_duelists.decks.gozaburo_kaiba import GOZABURO_KAIBA_DECKS
 from data.other_duelists.decks.gurimo import GURIMO_DECK
 from data.other_duelists.decks.heishin import HEISHIN_DECK
@@ -30,6 +31,7 @@ LIST_OF_DECKS_OTHER_DUELISTS = {
     "heishin": HEISHIN_DECK,
     "anger_mask": ANGER_MASK_DECKS,
     "alien_of_light": ALIEN_OF_LIGHT_DECK,
+    "belowski": BELOWSKI_DECK,
 }
 
 __all__ = ["LIST_OF_DECKS_OTHER_DUELISTS"]

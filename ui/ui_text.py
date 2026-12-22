@@ -315,7 +315,6 @@ ui_text = {
         "dimitri": "Dimitri",
         "america_uchimura": "America Uchimura",
         "ishiki_erishi": "Ishiki Erishi",
-        "belowski": "Belowski",
         "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
         "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
@@ -349,6 +348,7 @@ ui_text = {
         "leon_von_schroeder": "Leon von Schroeder",
         "zigfried_von_schroeder": "Zigfried von Schroeder",
         "alien_of_light": "Alien of Light",
+        "belowski": "Belowski",
 },
     "pt": {
         #================================
@@ -668,7 +668,6 @@ ui_text = {
         "dimitri": "Dimitri",
         "america_uchimura": "America Uchimura",
         "ishiki_erishi": "Ishiki Erishi",
-        "belowski": "Belowski",
         "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
         "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
@@ -702,6 +701,7 @@ ui_text = {
         "leon_von_schroeder": "Leon von Schroeder",
         "zigfried_von_schroeder": "Zigfried von Schroeder",
         "alien_of_light": "Alien de Luz",
+        "belowski": "Belowski",
         # ================================
         #  CARDS DETAILS TRANSLATIONS
         # ================================

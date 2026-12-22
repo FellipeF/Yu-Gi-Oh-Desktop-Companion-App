@@ -15,6 +15,12 @@ OTHER_DUELISTS_DECKS_KEYS = {
             "pt": "Antigo",
         },
     },
+    "belowski": {
+        "mokey_mokey": {
+            "en": "Mokey Mokey",
+            "pt": "Mokey Mokey",
+        },
+    },
     "gozaburo_kaiba": {
         "forbidden_pact": {
             "en": "Forbidden Pact",

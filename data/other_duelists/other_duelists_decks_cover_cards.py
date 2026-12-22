@@ -12,6 +12,9 @@ OTHER_DUELISTS_DECKS_COVER_CARDS = {
         "past": 32012841,
         "ancient": 38520918,
     },
+    "belowski": {
+        "mokey_mokey": 13803864,
+    },
     "gozaburo_kaiba": {
         "anime": 12600382,
         "forbidden_pact": 33244944,

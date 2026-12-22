@@ -112,6 +112,7 @@ Please read the Card Consistency File - CFF on the /docs folder. It explains som
 * [GravekeepersBrewer](https://www.deviantart.com/gravekeepersbrewer/) for Nitemare and Marik Ishtar Duelists Art.
 * [Mr-Artista](https://www.deviantart.com/mr-artista) for Mako Tsunami Duelist Art.
 * [Maxiuchiha22](https://www.deviantart.com/maxiuchiha22) for Abidos the Third Duelist Art.
+* [Yu-Gi-Oh Master Era](https://yugiohmasterera.miraheze.org/wiki/Main_Page) for Belowski Duelist Art. 
 
 ## Legal Disclaimer
 
