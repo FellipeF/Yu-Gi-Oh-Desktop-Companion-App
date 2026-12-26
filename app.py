@@ -33,6 +33,7 @@ from frames.custom_decks_frame import CustomDecksFrame
 from frames.loading_frame import LoadingFrame
 from frames.other_duelists_frame import OtherDuelistsFrame
 from services.api_client import ApiClient
+from ui.app_header import AppHeader
 from ui.card_details_window import CardDetailsWindow
 from ui.downloading_dialog import DownloadingDialog
 from ui.ui_text import ui_text
@@ -106,58 +107,8 @@ class App(tk.Tk):
         return "en"
 
     def create_header(self):
-        header = tk.Frame(self)
-        header.pack(fill="x")
-
-        self.left_header = tk.Frame(header)
-        self.left_header.pack(side="left")
-
-        self.home_container = tk.Frame(self.left_header, width=44, height=36)
-        self.home_container.pack(side="left", padx=(4, 2))
-        self.home_container.pack_propagate(False)
-
-        self.back_button = tk.Button(   #TODO: Currently, back button returns to Home Screen, implement properly
-            self.home_container,
-            text="⌂",
-            font=("Segoe UI Symbol", 17),
-            width=2,
-            padx=2,
-            pady=0,
-            cursor="hand2",
-            command=self.go_back,
-            relief="flat",
-            bd=0,
-            highlightthickness=0
-        )
-
-        self.language_var = tk.StringVar(value=self.current_language)
-
-        # Preparing language menu here, but it won't be shown yet to prevent user from switching language when data is
-        # being downloaded
-        self.language_frame = tk.Frame(self.left_header, bd=0, padx=4, pady=0)
-        self.language_label = tk.Label(self.language_frame, font=("Segoe UI", 10), text=self.t("language"))
-        self.language_label.pack_forget()
-
-        self.language_menu = tk.OptionMenu(
-            self.language_frame,
-            self.language_var,
-            "en",
-            "pt",
-            command=self.change_language
-        )
-        self.language_menu.pack_forget()
-
-        self.language_menu.config(font=("Segoe UI", 10), width=3, relief="flat", highlightthickness=0, bd=0, indicatoron=True)
-
-        self.whats_new_button = tk.Button(header, text=self.t("whats_new"), command=self.show_whats_new)
-        self.whats_new_button.pack(side="right", padx=10)
-
-        self.docs_button = tk.Button(
-            header,
-            text=self.t("read_docs"),
-            command=self.open_docs
-        )
-        self.docs_button.pack(side="right", padx=10)
+        self.header = AppHeader(self, self)
+        self.header.pack(fill="x")
 
     def open_docs(self):
         docs_path = resource_path("docs/CCF.html")
@@ -168,14 +119,6 @@ class App(tk.Tk):
             return
 
         self.show_frame("HomeFrame")
-
-    def update_back_button(self):
-        if self.current_frame_name in ("HomeFrame", "LoadingFrame"):
-            self.back_button.pack_forget()
-            return
-
-        if not self.back_button.winfo_manager():
-            self.back_button.pack(fill="both", expand=True)
 
     def create_main_container(self):
         self.container = tk.Frame(self)
@@ -260,9 +203,7 @@ class App(tk.Tk):
 
         self.update_ui_language()
 
-        self.language_label.pack(side="left", padx=(0, 5))
-        self.language_menu.pack(side = "left")
-        self.language_frame.pack(side="left", padx=(2,0), pady=3)
+        self.header.show_language_menu()
 
         self.show_frame("HomeFrame")
 
@@ -644,10 +585,8 @@ class App(tk.Tk):
         )
 
     def update_ui_language(self):
-        """Calls the refresh_ui in each Frame that switches text to the currently selected language."""
-        self.language_label.config(text=self.t("language"))
-        self.docs_button.config(text=self.t("read_docs"))
-        self.whats_new_button.config(text=self.t("whats_new"))
+        """Refreshes the header and all initialized frames"""
+        self.header.refresh_ui()
 
         for frame in self.frames.values():
             if hasattr(frame, "refresh_ui"):
@@ -665,7 +604,7 @@ class App(tk.Tk):
         frame = self.frames[name]
         frame.tkraise()
 
-        self.update_back_button()
+        self.header.update_navigation(name)
 
     def change_language(self, lang):
         """Changes language and populates the cards in that language. _should_skip_cards_seed inside seed_cards already
@@ -679,8 +618,8 @@ class App(tk.Tk):
         previous_frame = self.current_frame_name or "HomeFrame"
 
         self.is_changing_language = True
-        self.language_var.set(lang)
-        self.language_menu.config(state="disabled")
+        self.header.set_language(lang)
+        self.header.set_language_enabled(False)
 
         self.loading_dialog = LoadingDialog(
             self,
@@ -704,7 +643,7 @@ class App(tk.Tk):
 
     def finish_language_change(self, lang, previous_frame):
         self.current_language = lang
-        self.language_var.set(lang)
+        self.header.set_language(lang)
 
         if self.loading_dialog:
             self.loading_dialog.stop()
@@ -723,7 +662,7 @@ class App(tk.Tk):
         ):
             self.frames["CustomDeckEditorFrame"].load_user_deck()
 
-        self.language_menu.config(state="normal")
+        self.header.set_language_enabled(True)
         self.is_changing_language = False
         self.show_frame(previous_frame)
 
@@ -733,16 +672,16 @@ class App(tk.Tk):
             self.loading_dialog.destroy()
             self.loading_dialog = None
 
-        self.language_menu.config(state="normal")
+        self.header.set_language_enabled(True)
         self.is_changing_language = False
-        self.language_var.set(self.current_language)
+        self.header.set_language(self.current_language)
 
         self.show_frame(previous_frame)
 
         messagebox.showerror(self.t("error"), f"{self.t('language_change_failed')}\n{error}")
 
     def show_whats_new(self):
-        self.whats_new_button.config(state="disabled")
+        self.header.set_whats_new_enabled(False)
 
         threading.Thread(target=self._load_whats_new_worker, daemon=True).start()
 
@@ -754,7 +693,7 @@ class App(tk.Tk):
         self.after(0, lambda: self._display_whats_new(version, changelog))
 
     def _display_whats_new(self, version, changelog):
-        self.whats_new_button.config(state="normal")
+        self.header.set_whats_new_enabled(True)
 
         if not version:
             messagebox.showinfo(self.t("changelog"), self.t("release_notes_unavailable"))
