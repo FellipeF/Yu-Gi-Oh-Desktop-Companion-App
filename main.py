@@ -8,6 +8,9 @@ from utils.performance_monitor import PerformanceMonitor
 def main():
     logging.basicConfig(level=logging.INFO,format="%(asctime)s | %(levelname)s | ""%(name)s | %(message)s")
 
+    if DEBUG_PERFORMANCE:
+        logging.getLogger("core.frame_manager").setLevel(logging.DEBUG)
+
     app = App()
 
     if DEBUG_PERFORMANCE:
@@ -15,7 +18,6 @@ def main():
         monitor.start()
 
     app.mainloop()
-
 
 if __name__ == "__main__":
     main()

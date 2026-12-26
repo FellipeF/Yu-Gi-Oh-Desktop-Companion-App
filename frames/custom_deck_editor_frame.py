@@ -212,7 +212,6 @@ class CustomDeckEditorFrame(tk.Frame):
         self.return_button.grid(row=0, column=0, padx=5)
 
         self.refresh_ui()
-        self.filter_cards()
 
     def refresh_ui(self):
         """Controls Text when frame appears and when switching language"""
@@ -245,8 +244,8 @@ class CustomDeckEditorFrame(tk.Frame):
     def load_user_deck(self):
         """Load currently selected deck and contents. """
         deck_id = self.controller.current_user_deck_id
-
-        # No need to check if deck_id exists, since user only enters this Frame if they select a deck from Custom Decks
+        if deck_id is None:
+            return
 
         deck = get_user_deck_by_id(deck_id)
 
@@ -309,11 +308,11 @@ class CustomDeckEditorFrame(tk.Frame):
             self.current_found_cards = self.controller.card_search_service.get_all_cards(language)
 
         self.search_results_list.delete(0, tk.END)
+        card_names = [card[1] for card in self.current_found_cards]
 
-        for card in self.current_found_cards:
-            self.search_results_list.insert(tk.END, card[1])
+        if card_names:
+            self.search_results_list.insert(tk.END, *card_names)
 
-        #self.update_scroll_visibility(self.search_results_list, self.search_scroll)
         self.restore_search_selection(previous_card_id)
 
     def load_deck_cards(self):
@@ -882,7 +881,7 @@ class CustomDeckEditorFrame(tk.Frame):
 
     def go_back(self):
         """Returns to User Decks Screen and loads all their decks"""
-        self.controller.frames["CustomDecksFrame"].load_user_decks()
+        self.controller.get_frame("CustomDecksFrame").load_user_decks()
         self.controller.show_frame("CustomDecksFrame")
 
     def update_scroll_visibility(self, listbox, scrollbar):

@@ -52,7 +52,7 @@ class DuelistsFrame(DuelistMosaicFrame):
         self.duel_spirits_count = get_duel_spirits_count() # So it doesn't count everytime a filter is applied
         self.other_duelists_count = get_other_duelists_count()
 
-        self.reload_duelists()
+        self.all_duelists = self.load_duelists()
         self.refresh_ui()
 
     def load_duelists(self):

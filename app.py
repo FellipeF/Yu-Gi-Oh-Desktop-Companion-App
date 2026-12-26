@@ -14,6 +14,7 @@ from tkinter import ttk, messagebox
 from tkinterweb import HtmlFrame
 
 from config import APP_WIDTH, APP_HEIGHT, CURRENT_VERSION, LATEST_DB_CHANGE, CARD_WIDTH, CARD_HEIGHT, GITHUB_REPO
+from core.frame_manager import FrameManager
 from database.seed.seed_all import seed_all
 from database.seed.seed_cards import populate_cards
 from database.database import create_tables, get_connection, run_migrations
@@ -49,19 +50,18 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
 
+        self.withdraw() #Prevents screen showing up before setting up configuration
+
         self.image_handler = ImageHandler(CARD_WIDTH, CARD_HEIGHT)
         self.cards_info_cache = None
-
-        self.withdraw() #Prevents screen showing up before setting up configuration
 
         set_window_icon(self, default=True) #Toplevel uses default icon
         self.start_app_and_configure()
         self.create_header()
         self.create_main_container()
+        self.create_frame_manager()
 
-        self.loading_frame = LoadingFrame(self.container, self)
-        self.loading_frame.grid(row=0, column=0, sticky="nsew")
-        self.frames["LoadingFrame"] = self.loading_frame
+        self.loading_frame = self.get_frame("LoadingFrame")
 
         self.update_ui_language()
         self.show_frame("LoadingFrame")
@@ -79,8 +79,6 @@ class App(tk.Tk):
         self.app_height = APP_HEIGHT
         self.title(f"Yu-Gi-Oh! Desktop Companion App {CURRENT_VERSION}")
         self.resizable(False, False)
-        self.frames = {}
-        self.current_frame_name = None
         self.current_user_deck_id = None
         self.is_changing_language = False #Prevents user switching language if language is already being switched
         self.loading_dialog = None
@@ -89,6 +87,19 @@ class App(tk.Tk):
         style.theme_use("alt")
 
         center_screen(self, self.app_width, self.app_height)
+
+    def create_frame_manager(self):
+        self.frame_manager = FrameManager(self.container, self)
+        self.frame_manager.register_many(
+            LoadingFrame,
+            HomeFrame,
+            CardsFrame,
+            DuelistsFrame,
+            DuelSpiritsFrame,
+            OtherDuelistsFrame,
+            CustomDecksFrame,
+            CustomDeckEditorFrame
+        )
 
     def detect_os_language(self) -> str:
         try:
@@ -194,21 +205,11 @@ class App(tk.Tk):
         self.loading_frame.set_status(f"{self.t('loading_error')}: {error}")
 
     def finish_initialization(self):
-        for F in (HomeFrame, CardsFrame, DuelistsFrame, DuelSpiritsFrame, OtherDuelistsFrame, CustomDecksFrame, CustomDeckEditorFrame):
-            frame = F(self.container, self)
-            self.frames[F.__name__] = frame
-            frame.grid(row=0, column=0, sticky="nsew")
-
         self.loading_frame.stop()
-
-        self.update_ui_language()
-
-        self.header.show_language_menu()
-
-        self.show_frame("HomeFrame")
-
         self.cards_info_cache = ApiClient().read_info_file()
-
+        self.header.refresh_ui()
+        self.header.show_language_menu()
+        self.show_frame("HomeFrame")
         self.after(300, self.post_init_tasks) # Solves racing conditions and avoids unknown dataset version
 
     def post_init_tasks(self):
@@ -588,7 +589,7 @@ class App(tk.Tk):
         """Refreshes the header and all initialized frames"""
         self.header.refresh_ui()
 
-        for frame in self.frames.values():
+        for frame in self.frame_manager.get_initialized_frames():
             if hasattr(frame, "refresh_ui"):
                 frame.refresh_ui()
 
@@ -599,11 +600,15 @@ class App(tk.Tk):
         """Gets text from ui/ui_text.py file and implements fallback in case language key doesn't exist."""
         return ui_text.get(self.current_language, {}).get(key, key)
 
-    def show_frame(self, name):
-        self.current_frame_name = name
-        frame = self.frames[name]
-        frame.tkraise()
+    @property
+    def current_frame_name(self):
+        return self.frame_manager.current_frame_name
 
+    def get_frame(self, name: str):
+        return self.frame_manager.get_frame(name)
+
+    def show_frame(self, name: str):
+        self.frame_manager.show_frame(name)
         self.header.update_navigation(name)
 
     def change_language(self, lang):
@@ -652,15 +657,8 @@ class App(tk.Tk):
 
         self.update_ui_language()
 
-        if "CardsFrame" in self.frames:
-            self.frames["CardsFrame"].load_cards(preserve_selection=True)
-
-        if (
-                "CustomDeckEditorFrame" in self.frames
-                and hasattr(self.frames["CustomDeckEditorFrame"], "load_user_deck")
-                and self.current_user_deck_id
-        ):
-            self.frames["CustomDeckEditorFrame"].load_user_deck()
+        if self.frame_manager.is_initialized("CardsFrame"):
+            self.get_frame("CardsFrame").load_cards(preserve_selection=True)
 
         self.header.set_language_enabled(True)
         self.is_changing_language = False

@@ -1,9 +1,11 @@
 import tkinter as tk
-from tkinter import ttk, simpledialog, messagebox, filedialog
 import json
 import zipfile
 import re
+
+from tkinter import ttk, simpledialog, messagebox, filedialog
 from tkinter.scrolledtext import ScrolledText
+from utils.screen_utils import center_screen
 
 from database.queries import (
     get_all_user_decks,
@@ -570,7 +572,7 @@ class CustomDecksFrame(tk.Frame):
         window = tk.Toplevel(self)
         window.title(title)
         window.transient(self)
-        self.controller.center_window(window, 600, 420)
+        center_screen(window, 600, 420)
         window.grab_set()
 
         # Doing a container and scrollbar made it quite invisible, leaving it as ScrolledText instead
@@ -656,8 +658,8 @@ class CustomDecksFrame(tk.Frame):
             return
 
         self.controller.current_user_deck_id = self.selected_deck_id
-        # Prevents user deck showing as empty when no refresh is done
-        self.controller.frames["CustomDeckEditorFrame"].load_user_deck()
+        editor = self.controller.get_frame("CustomDeckEditorFrame")
+        editor.load_user_deck()
         self.controller.show_frame("CustomDeckEditorFrame")
 
     def build_deck_import_data(self, data, suggested_name = None):
@@ -929,7 +931,7 @@ class CustomDecksFrame(tk.Frame):
 
     def return_home_screen(self):
         # This refresh_ui is here to avoid newly added decks not showing up on the count
-        self.controller.frames["HomeFrame"].refresh_ui()
+        self.controller.get_frame("HomeFrame").refresh_ui()
         self.controller.show_frame("HomeFrame")
 
     def treat_exception(self, e):
