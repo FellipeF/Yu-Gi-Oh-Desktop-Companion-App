@@ -1,9 +1,14 @@
+import logging
 import tkinter as tk
+
 from dataclasses import dataclass
 from PIL import Image, ImageTk
+from time import perf_counter
 
 from utils.resource_path import resource_path
 from utils.search_bar import SearchBar
+
+logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class NavigationItem:
@@ -196,28 +201,60 @@ class DuelistMosaicFrame(tk.Frame):
         )
 
     def render_page(self):
+        debug_enabled = logger.isEnabledFor(logging.DEBUG)
+        if debug_enabled:
+            start_time = perf_counter()
+
         for widget in self.container.winfo_children():
             widget.destroy()
 
-        start = (self.current_page* self.duelists_per_page)
-
+        start = self.current_page * self.duelists_per_page
         end = start + self.duelists_per_page
 
         page_duelists = self.duelists[start:end]
 
-        row = 0
-        col = 0
-
-        for duelist in page_duelists:
+        for index, duelist in enumerate(page_duelists):
+            row, col = divmod(index, 4)
             self.render_duelist(duelist,row,col)
 
-            col += 1
-
-            if col == 4:
-                col = 0
-                row += 1
-
         self.update_pagination_buttons()
+
+        if debug_enabled:
+            elapsed = (perf_counter() - start_time) * 1000
+            logger.debug(
+                "%s | Page %d | %d duelists rendered in %.2f ms",
+                type(self).__name__,
+                self.current_page + 1,
+                len(page_duelists),
+                elapsed
+            )
+    def _load_duelist_image(self, img_path: str) -> ImageTk.PhotoImage:
+        debug_enabled = logger.isEnabledFor(logging.DEBUG)
+
+        if debug_enabled:
+            start = perf_counter()
+
+        frame_width = 210
+        frame_height = 240
+
+        with Image.open(img_path) as source:
+            img = source.convert("RGBA")
+
+        img.thumbnail((210, 210), Image.LANCZOS)
+
+        background = Image.new("RGBA",(frame_width, frame_height),(235, 235, 235, 255))
+
+        x = (frame_width - img.width) // 2
+        y = (frame_height - img.height) // 2
+
+        background.paste(img, (x,y), img)
+        tk_img = ImageTk.PhotoImage(background, master=self)
+
+        if debug_enabled:
+            elapsed = (perf_counter() - start) * 1000
+            logger.debug("Duelist image '%s' loaded in %.2f ms", img_path, elapsed)
+
+        return tk_img
 
     def render_duelist(self,duelist,row,col):
 
@@ -225,22 +262,7 @@ class DuelistMosaicFrame(tk.Frame):
         img_path = self.get_duelist_image_path(duelist)
         display_count = self.get_duelist_display_count(duelist)
 
-        img = Image.open(resource_path(img_path)).convert("RGBA")
-
-        frame_width = 210
-        frame_height = 240
-
-        img.thumbnail((210, 210),Image.LANCZOS)
-
-        background = Image.new("RGBA",(frame_width, frame_height),(235, 235, 235, 255))
-
-        x = (frame_width - img.width) // 2
-
-        y = (frame_height - img.height) // 2
-
-        background.paste(img,(x, y),img)
-
-        tk_img = ImageTk.PhotoImage(background)
+        tk_img = self._load_duelist_image(img_path)
 
         cell = tk.Frame(
             self.container,

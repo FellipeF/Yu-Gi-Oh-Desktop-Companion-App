@@ -9,7 +9,12 @@ def main():
     logging.basicConfig(level=logging.INFO,format="%(asctime)s | %(levelname)s | ""%(name)s | %(message)s")
 
     if DEBUG_PERFORMANCE:
-        logging.getLogger("core.frame_manager").setLevel(logging.DEBUG)
+        performance_loggers = (
+            "core.frame_manager",
+            "frames.duelist_mosaic_frame",
+        )
+        for logger in performance_loggers:
+            logging.getLogger(logger).setLevel(logging.DEBUG)
 
     app = App()
 

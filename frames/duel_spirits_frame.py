@@ -12,7 +12,7 @@ class DuelSpiritsFrame(DuelistMosaicFrame):
             return_frame="DuelistsFrame"
         )
 
-        self.reload_duelists()
+        self.all_duelists = self.load_duelists()
         self.refresh_ui()
 
     def load_duelists(self):
