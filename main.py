@@ -12,6 +12,8 @@ def main():
         performance_loggers = (
             "core.frame_manager",
             "frames.duelist_mosaic_frame",
+            "frames.duelists_frame",
+            "database.database",
         )
         for logger in performance_loggers:
             logging.getLogger(logger).setLevel(logging.DEBUG)

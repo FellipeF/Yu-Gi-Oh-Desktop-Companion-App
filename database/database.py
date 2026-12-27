@@ -1,7 +1,11 @@
+import logging
 import os
 import sqlite3
 
 from config import DB_NAME
+from time import perf_counter
+
+logger = logging.getLogger(__name__)
 
 def get_database_path():
     local_app_data = os.getenv("LOCALAPPDATA")
@@ -14,18 +18,40 @@ def get_database_path():
 
     return os.path.join(app_data_dir, DB_NAME)
 
-def get_connection():
+def get_connection() -> sqlite3.Connection:
+    debug_enabled = logger.isEnabledFor(logging.DEBUG)
+    if debug_enabled:
+        start = perf_counter()
+
     conn = sqlite3.connect(DB_NAME)
+
+    if debug_enabled:
+        logger.debug("SQLite connection opened in %.2f ms", (perf_counter() - start) * 1000)
     # ----------------------------------------------------------------------------------------------------
     # Enable Foreign Keys:
     # https://stackoverflow.com/questions/6288871/foreign-key-support-in-sqlite3?answertab=oldest#tab-top
     # ----------------------------------------------------------------------------------------------------
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA journal_mode = WAL")
-    conn.execute("PRAGMA synchronous = NORMAL")
-    conn.execute("PRAGMA temp_store = MEMORY")
-    conn.execute("PRAGMA cache_size = -10000")  # ~10 MB
-    return conn
+    pragmas = (
+        "PRAGMA foreign_keys = ON",
+        "PRAGMA journal_mode = WAL",
+        "PRAGMA synchronous = NORMAL",
+        "PRAGMA temp_store = MEMORY",
+        "PRAGMA cache_size = -10000",
+    )
+
+    try:
+        for pragma in pragmas:
+            if debug_enabled:
+                start = perf_counter()
+
+            conn.execute(pragma)
+            if debug_enabled:
+                logger.debug("%s executed in %.2f ms", pragma, (perf_counter() - start) * 1000)
+
+        return conn
+    except Exception:
+        conn.close()
+        raise
 
 def create_tables():
     conn = get_connection()

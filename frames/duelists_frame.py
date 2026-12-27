@@ -1,8 +1,12 @@
 import tkinter as tk
+import logging
 
 from database.queries import get_all_duelists, get_duel_spirits_count, get_other_duelists_count
 from ui.duelist_details_window import DuelistDetailsWindow
 from frames.duelist_mosaic_frame import DuelistMosaicFrame, NavigationItem
+from time import perf_counter
+
+logger = logging.getLogger(__name__)
 
 class DuelistsFrame(DuelistMosaicFrame):
     def __init__(self, parent, controller):
@@ -49,11 +53,32 @@ class DuelistsFrame(DuelistMosaicFrame):
         self.media_filter_button["menu"] = self.media_filter_button.menu
         self.media_filter_button.pack(anchor="w")
 
+        debug_enabled = logger.isEnabledFor(logging.DEBUG)
+        if debug_enabled:
+            start = perf_counter()
+
         self.duel_spirits_count = get_duel_spirits_count() # So it doesn't count everytime a filter is applied
+
+        if debug_enabled:
+            logger.debug("get_duel_spirits_count() completed in %.2f ms", (perf_counter() - start) * 1000)
+            start = perf_counter()
+
         self.other_duelists_count = get_other_duelists_count()
 
+        if debug_enabled:
+            logger.debug("get_other_duelists_count() completed in %.2f ms", (perf_counter() - start) * 1000)
+            start = perf_counter()
+
         self.all_duelists = self.load_duelists()
+
+        if debug_enabled:
+            logger.debug("load_duelists() completed in %.2f ms", (perf_counter() - start) * 1000)
+            start = perf_counter()
+
         self.refresh_ui()
+
+        if debug_enabled:
+            logger.debug("refresh_ui() completed in %.2f ms", (perf_counter() - start) * 1000)
 
     def load_duelists(self):
         return get_all_duelists()
