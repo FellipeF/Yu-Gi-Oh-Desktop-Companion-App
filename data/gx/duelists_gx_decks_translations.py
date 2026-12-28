@@ -1879,4 +1879,266 @@ DUELISTS_DECKS_KEYS_GX = {
             "pt": "Evolução Dino",
         },
     },
+    "zane_truesdale": {
+        "cyber_art": {
+            "en": "Cyber Art",
+            "pt": "Arte Cibernética",
+        },
+        "underworld": {
+            "en": "Underworld",
+            "pt": "Submundo",
+        },
+        "underworld_2": {
+            "en": "Underworld (2)",
+            "pt": "Submundo (2)",
+        },
+        "underworld_3": {
+            "en": "Underworld (3)",
+            "pt": "Submundo (3)",
+        },
+        "machine": {
+            "en": "Machine",
+            "pt": "Máquina",
+        },
+        "cyber_attack": {
+            "en": "Cyber Attack",
+            "pt": "Ataque Cibernético",
+        },
+        "cyber_crush": {
+            "en": "Cyber Crush",
+            "pt": "Esmagamento Cibernético",
+        },
+        "ultimate_chimera": {
+            "en": "Ultimate Chimera",
+            "pt": "Quimera Superior",
+        },
+        "chimera_explosion": {
+            "en": "Chimera Explosion",
+            "pt": "Explosão Quimera",
+        },
+        "cyber_dark_force": {
+            "en": "Cyber Dark Force",
+            "pt": "Força Sombria Cibernética",
+        },
+        "cyber_dark_force_2": {
+            "en": "Cyber Dark Force (2)",
+            "pt": "Força Sombria Cibernética (2)",
+        },
+        "zane_truesdale": {
+            "en": "Zane Truesdale",
+            "pt": "Zane Truesdale",
+        },
+        "fortress": {
+            "en": "Fortress",
+            "pt": "Fortaleza",
+        },
+        "ultimate_mecha_dragon": {
+            "en": "Ultimate Mecha-Dragon",
+            "pt": "Dragão-Máquina Superior",
+        },
+        "supreme_mecha_dragon": {
+            "en": "Supreme Mecha-Dragon",
+            "pt": "Dragão-Máquina Supremo",
+        },
+        "new_mecha_dragon": {
+            "en": "New Mecha-Dragon",
+            "pt": "Novo Dragão-Máquina",
+        },
+        "final_fusion": {
+            "en": "Final Fusion",
+            "pt": "Fusão Final",
+        },
+        "emperors_accomplice": {
+            "en": "Emperor's Accomplice",
+            "pt": "Cúmplice do Imperador",
+        },
+        "emperor_glory": {
+            "en": "Emperor Glory",
+            "pt": "Glória do Imperador",
+        },
+        "underworld_rev": {
+            "en": "Underworld Rev",
+            "pt": "Revolução do Submundo",
+        },
+        "underworld_forb": {
+            "en": "Underworld Forb",
+            "pt": "Herbácea do Submundo",
+        },
+        "message_to_all": {
+            "en": "Message to All",
+            "pt": "Mensagem a Todos",
+        },
+        "underworld_ult": {
+            "en": "Undeworld Ult",
+            "pt": "Supremo do Submundo",
+        },
+        "underworld_cyber_dragon": {
+            "en": "Undeworld Cyber Dragon",
+            "pt": "Dragão Cibernético do Submundo",
+        },
+        "new_underworld_cyber_dragon": {
+            "en": "New Undeworld Cyber Dragon",
+            "pt": "Novo Dragão Cibernético do Submundo",
+        },
+        "true_underworld_cyber_dragon": {
+            "en": "True Undeworld Cyber Dragon",
+            "pt": "Dragão Cibernético Verdadeiro do Submundo",
+        },
+        "forbidden_underworld_cyber_dragon": {
+            "en": "Forbidden Undeworld Cyber Dragon",
+            "pt": "Dragão Cibernético Proibido do Submundo",
+        },
+        "cyber_dragon": {
+            "en": "Cyber Dragon",
+            "pt": "Dragão Cibernético",
+        },
+        "new_cyber_dragon": {
+            "en": "New Cyber Dragon",
+            "pt": "Novo Dragão Cibernético",
+        },
+        "true_cyber_dragon": {
+            "en": "True Cyber Dragon",
+            "pt": "Dragão Cibernético Verdadeiro",
+        },
+        "forbidden_cyber_dragon": {
+            "en": "Forbidden Cyber Dragon",
+            "pt": "Dragão Cibernético Proibido",
+        },
+        "cybernetic_overload": {
+            "en": "Cybernetic Overload",
+            "pt": "Sobrecarga Cibernética",
+        },
+        "cybernetic_prototype": {
+            "en": "Cybernetic Prototype",
+            "pt": "Protótipo Cibernético",
+        },
+        "cybernetic_evolution": {
+            "en": "Cybernetic Evolution",
+            "pt": "Evolução Cibernética",
+        },
+        "cyber_dragons": {
+            "en": "Cyber Dragons",
+            "pt": "Dragões Cibernéticos",
+        },
+        "cyber_dragons_2": {
+            "en": "Cyber Dragons (2)",
+            "pt": "Dragões Cibernéticos (2)",
+        },
+        "cybernetic_revolution": {
+            "en": "Cybernetic Revolution",
+            "pt": "Revolução Cibernética",
+        },
+        "mecha_phantom": {
+            "en": "Mecha Phantom",
+            "pt": "Máquina Fantasma",
+        },
+        "cyber_dragon_unite": {
+            "en": "Cyber Dragon Unite",
+            "pt": "Dragão Cibernético, Unir",
+        },
+        "cyberdark_impact": {
+            "en": "Cyberdark Impact",
+            "pt": "Impacto Ciberescuro",
+        },
+        "cyberdark_overload": {
+            "en": "Cyberdark Overload",
+            "pt": "Sobrecarga Ciberescura",
+        },
+        "cyber_future": {
+            "en": "Cyber Future",
+            "pt": "Futuro Cibernético",
+        },
+        "cyber_dragon_impact": {
+            "en": "Cyber Dragon Impact",
+            "pt": "Impacto do Dragão Cibernético",
+        },
+        "zane": {
+            "en": "Zane",
+            "pt": "Zane",
+        },
+        "zane_2": {
+            "en": "Zane (2)",
+            "pt": "Zane (2)",
+        },
+        "cyber_art_proto": {
+            "en": "Cyber-Art: Proto",
+            "pt": "Arte Cibernética: Primeiro",
+        },
+        "cyber_art_zwei": {
+            "en": "Cyber-Art: Zwei",
+            "pt": "Arte Cibernética: Zwei",
+        },
+        "cyber_art_zwei_2": {
+            "en": "Cyber-Art: Zwei (2)",
+            "pt": "Arte Cibernética: Zwei (2)",
+        },
+        "cyber_art_evolution": {
+            "en": "Cyber-Art: Evolution",
+            "pt": "Arte Cibernética: Evolução",
+        },
+        "cyber_art_evolution_2": {
+            "en": "Cyber-Art: Evolution (2)",
+            "pt": "Arte Cibernética: Evolução (2)",
+        },
+        "cyber_art_cyber_end": {
+            "en": "Cyber-Art: Cyber End",
+            "pt": "Arte Cibernética: Fim Cibernético",
+        },
+        "cyber_art_cyber_end_2": {
+            "en": "Cyber-Art: Cyber End (2)",
+            "pt": "Arte Cibernética: Fim Cibernético (2)",
+        },
+        "cyber_fusion": {
+            "en": "Cyber Fusion",
+            "pt": "Fusão Cibernética",
+        },
+        "cyber_roids": {
+            "en": "Cyber Roids",
+            "pt": "Ciberoides",
+        },
+        "destiny_union": {
+            "en": "Destiny Union",
+            "pt": "União do Destino",
+        },
+        "cyber_destiny": {
+            "en": "Cyber Destiny",
+            "pt": "Destino Cibernético",
+        },
+        "future_destiny": {
+            "en": "Future Destiny",
+            "pt": "Destino Futuro",
+        },
+        "underworld_edge": {
+            "en": "Underworld Edge",
+            "pt": "Beira do Submundo",
+        },
+        "underworld_keel": {
+            "en": "Underworld Keel",
+            "pt": "Quilha do Submundo",
+        },
+        "underworld_horn": {
+            "en": "Underworld Horn",
+            "pt": "Chifre do Submundo",
+        },
+        "underworld_dragon": {
+            "en": "Underworld Dragon",
+            "pt": "Dragão do Submundo",
+        },
+        "underworld_darkness": {
+            "en": "Underworld Darkness",
+            "pt": "Escuridão do Submundo",
+        },
+        "fatal_three": {
+            "en": "Fatal Three",
+            "pt": "Três Fatais",
+        },
+        "fatal_four": {
+            "en": "Fatal Four",
+            "pt": "Quatro Fatais",
+        },
+        "fatal_five": {
+            "en": "Fatal Five",
+            "pt": "Cinco Fatais",
+        },
+    },
 }
