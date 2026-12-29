@@ -202,10 +202,6 @@ DUELISTS_DECKS_KEYS_GX = {
             "en": "A Hero's Destiny",
             "pt": "O Destino de Um Herói",
         },
-        "manga": {
-            "en": "Manga",
-            "pt": "Mangá",
-        },
         "destiny_hero": {
             "en": "Destiny HERO",
             "pt": "HERÓI do Destino",

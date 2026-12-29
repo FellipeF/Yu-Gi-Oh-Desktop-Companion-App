@@ -33,20 +33,6 @@ OTHER_DUELISTS_DECKS_KEYS = {
             "pt": "Classificatória para o Mundial",
         },
     },
-    "other_duelists_duel_monsters": {
-        "johnny_steps": {
-            "en": "Johnny Steps",
-            "pt": "Johnny Steps",
-        },
-        "roland_reshef_of_destruction": {
-            "en": "Roland - Reshef of Destruction",
-            "pt": "Roland - Rexefe da Destruição",
-        },
-        "heishin_duelist_of_the_roses": {
-            "en": "Heishin - The Duelist of the Roses",
-            "pt": "Heishin - O Duelista das Rosas"
-        },
-    },
     "leon_von_schroeder": {
         "fairy_tale": {
             "en": "Fairy Tale",

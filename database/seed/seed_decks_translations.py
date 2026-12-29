@@ -96,7 +96,7 @@ def _upsert_duelist_deck_translations(cursor, rows: list[tuple[int, str, str]], 
         """, rows, )
 
 def populate_deck_category_translations() -> None:
-    """Populate deck_category_translations Table"""
+    """Sync shared deck category translations"""
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -104,8 +104,13 @@ def populate_deck_category_translations() -> None:
         deck_category_id_by_key = _load_deck_category_ids(cursor)
         rows = _build_deck_category_translation_rows(deck_category_id_by_key, DECK_CATEGORY_TRANSLATIONS)
 
+        cursor.execute("DELETE FROM deck_category_translations")    #cleanup data
         _upsert_deck_category_translations(cursor, rows)
+
         conn.commit()
+    except:
+        conn.rollback()
+        raise
     finally:
         conn.close()
 
@@ -118,10 +123,15 @@ def populate_duelist_deck_translations() -> None:
         deck_id_by_duelist_and_key = _load_duelist_deck_ids(cursor)
         rows: list[tuple[int, str, str]] = []
 
-        for duelist_deck_translations in SEED_DECK_TRANSLATION_SOURCES:
-            rows.extend(_build_duelist_deck_translation_rows(deck_id_by_duelist_and_key, duelist_deck_translations))
+        for translations in SEED_DECK_TRANSLATION_SOURCES:
+            rows.extend(_build_duelist_deck_translation_rows(deck_id_by_duelist_and_key, translations))
 
+        cursor.execute("DELETE FROM duelist_deck_translations")
         _upsert_duelist_deck_translations(cursor, rows)
+
         conn.commit()
+    except:
+        conn.rollback()
+        raise
     finally:
         conn.close()
