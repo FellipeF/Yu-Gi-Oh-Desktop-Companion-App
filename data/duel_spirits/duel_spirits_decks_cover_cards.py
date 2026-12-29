@@ -116,6 +116,9 @@ DUEL_SPIRITS_DECKS_COVER_CARDS = {
     "skull_knight": {
         "lycanthrope": 84385264,
     },
+    "sky_scout": {
+        "winged_beast": 14989021,
+    },
     "winged_kuriboh": {
         "war_bred_people": "00403847",
         "hello_hero": 78387742,

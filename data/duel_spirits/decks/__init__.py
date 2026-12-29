@@ -22,6 +22,7 @@ from data.duel_spirits.decks.rainbow_dragon import RAINBOW_DRAGON_DECK
 from data.duel_spirits.decks.red_eyes_black_dragon import RED_EYES_BLACK_DRAGON_DECKS
 from data.duel_spirits.decks.skilled_dark_magician import SKILLED_DARK_MAGICIAN_DECKS
 from data.duel_spirits.decks.skull_knight import SKULL_KNIGHT_DECK
+from data.duel_spirits.decks.sky_scout import SKY_SCOUT_DECK
 from data.duel_spirits.decks.winged_kuriboh import WINGED_KURIBOH_DECKS
 
 LIST_OF_DECKS_DUEL_SPIRITS = {
@@ -50,6 +51,7 @@ LIST_OF_DECKS_DUEL_SPIRITS = {
     "ojama_trio": OJAMA_TRIO_DECKS,
     "neo_spacian_air_hummingbird": NEO_SPACIAN_AIR_HUMMINGBIRD_DECK,
     "neo_spacian_grand_mole": NEO_SPACIAN_GRAND_MOLE_DECK,
+    "sky_scout": SKY_SCOUT_DECK,
 }
 
 __all__ = ["LIST_OF_DECKS_DUEL_SPIRITS"]

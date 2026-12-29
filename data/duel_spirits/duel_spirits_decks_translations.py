@@ -307,6 +307,12 @@ DUEL_SPIRITS_DECKS_KEYS = {
             "pt": "Licantropo",
         },
     },
+    "sky_scout": {
+        "winged_beast": {
+            "en": "Winged Beast",
+            "pt": "Besta Alada",
+        },
+    },
     "winged_kuriboh": {
         "war_bred_people": {
             "en": "War-bred People",

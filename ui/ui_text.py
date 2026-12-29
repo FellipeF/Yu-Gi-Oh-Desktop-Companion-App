@@ -255,6 +255,7 @@ ui_text = {
         "ojama_trio": "Ojama Trio",
         "neo_spacian_air_hummingbird": "Neo-Spacian Air Hummingbird",
         "neo_spacian_grand_mole": "Neo-Spacian Grand Mole",
+        "sky_scout": "Sky Scout",
         # ================================
         #  DUELISTS - GX
         # ================================
@@ -318,7 +319,6 @@ ui_text = {
         "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
         "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
-        "sky_scout": "Sky Scout",
         "franz": "Franz",
         "mathmatica": "Mathmatica",
         "mr_huffington": "Mr. Huffington",
@@ -671,7 +671,6 @@ ui_text = {
         "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
         "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
-        "sky_scout": "Sky Scout",
         "franz": "Franz",
         "mathmatica": "Mathmatica",
         "mr_huffington": "Mr. Huffington",
@@ -702,6 +701,7 @@ ui_text = {
         "zigfried_von_schroeder": "Zigfried von Schroeder",
         "alien_of_light": "Alien de Luz",
         "belowski": "Belowski",
+        "sky_scout": "Batedor Celeste",
         # ================================
         #  CARDS DETAILS TRANSLATIONS
         # ================================
