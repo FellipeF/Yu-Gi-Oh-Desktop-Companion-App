@@ -1,4 +1,4 @@
-DECK_CATEGORIES_TRANSLATIONS_DUEL_MONSTERS = {
+DECK_CATEGORY_TRANSLATIONS = {
     "toei_first_series": {
         "en": "Toei - First Series",
         "pt": "Toei - Primeira Série",
@@ -50,6 +50,10 @@ DECK_CATEGORIES_TRANSLATIONS_DUEL_MONSTERS = {
     "early_manga": {
         "en": "Early Manga",
         "pt": "Mangá - Inicial",
+    },
+    "novel": {
+        "en": "Novel",
+        "pt": "Romance",
     },
     "anime": {
         "en": "Anime",
@@ -340,3 +344,5 @@ DECK_CATEGORIES_TRANSLATIONS_DUEL_MONSTERS = {
         "pt": "A Justiça Contra-Ataca!!",
     },
 }
+
+DECK_CATEGORY_KEYS = list(DECK_CATEGORY_TRANSLATIONS)

@@ -1,15 +1,16 @@
 """File to populate deck categories, duelist decks and the deck contents Tables"""
-from data.duel_spirits.decks import LIST_OF_DECKS_DUEL_SPIRITS
-from data.duel_spirits.duel_spirits_decks_cover_cards import DUEL_SPIRITS_DECKS_COVER_CARDS
-from data.other_duelists import LIST_OF_DECKS_OTHER_DUELISTS
-from data.other_duelists.other_duelists_decks_cover_cards import OTHER_DUELISTS_DECKS_COVER_CARDS
 from database.database import get_connection
+from data.deck_categories import DECK_CATEGORY_KEYS
+
 from data.duel_monsters_anime.decks import LIST_OF_DECKS_DUEL_MONSTERS
-from data.duel_monsters_anime.deck_categories_duel_monsters import DECK_CATEGORIES_KEYS_DUEL_MONSTERS
 from data.gx.decks import LIST_OF_DECKS_GX
-from data.gx.deck_categories_gx import DECK_CATEGORIES_KEYS_GX
+from data.duel_spirits.decks import LIST_OF_DECKS_DUEL_SPIRITS
+from data.other_duelists import LIST_OF_DECKS_OTHER_DUELISTS
+
 from data.duel_monsters_anime.duel_monsters_decks_cover_cards import DUEL_MONSTERS_DECK_COVER_CARDS
 from data.gx.gx_decks_cover_cards import GX_DECK_COVER_CARDS
+from data.duel_spirits.duel_spirits_decks_cover_cards import DUEL_SPIRITS_DECKS_COVER_CARDS
+from data.other_duelists.other_duelists_decks_cover_cards import OTHER_DUELISTS_DECKS_COVER_CARDS
 
 DecksByDuelist = dict[str, dict[str, list[tuple[str, int]]]]
 
@@ -21,11 +22,11 @@ DECK_COVER_CARDS_BY_ANIME = {
 
 } # Dictionary unpacking to gather all of them in one.
 
-SEED_DECK_SOURCES: list[tuple[DecksByDuelist, list[str]]] = [
-    (LIST_OF_DECKS_DUEL_MONSTERS, DECK_CATEGORIES_KEYS_DUEL_MONSTERS),
-    (LIST_OF_DECKS_GX, DECK_CATEGORIES_KEYS_GX),
-    (LIST_OF_DECKS_DUEL_SPIRITS, []),
-    (LIST_OF_DECKS_OTHER_DUELISTS, []),
+SEED_DECK_SOURCES: list[DecksByDuelist] = [
+    LIST_OF_DECKS_DUEL_MONSTERS,
+    LIST_OF_DECKS_GX,
+    LIST_OF_DECKS_DUEL_SPIRITS,
+    LIST_OF_DECKS_OTHER_DUELISTS,
 ]
 
 def _load_duelist_ids(cursor) -> dict[str, int]:
@@ -301,30 +302,26 @@ def populate_decks(base_language_code_for_lookup: str = "en") -> None:
         duelist_id_by_key = _load_duelist_ids(cursor)
         deck_category_id_by_key = _load_deck_category_ids(cursor)
 
-        all_deck_sources = [decks_source for decks_source, _ in SEED_DECK_SOURCES]
-
-        for _decks_source, deck_category_keys in SEED_DECK_SOURCES:
-            _insert_missing_deck_categories(cursor, deck_category_id_by_key, deck_category_keys)
-
+        _insert_missing_deck_categories(cursor, deck_category_id_by_key, DECK_CATEGORY_KEYS)
         all_deck_rows: list[tuple[int, int | None, str, int, int | None]] = []
 
-        for decks_source, _deck_category_keys in SEED_DECK_SOURCES:
+        for decks_source in SEED_DECK_SOURCES:
             all_deck_rows.extend(_build_duelist_decks_rows(duelist_id_by_key, deck_category_id_by_key, decks_source,))
 
         _upsert_duelist_decks(cursor, all_deck_rows)
 
-        for decks_source, _deck_category_keys in SEED_DECK_SOURCES:
+        for decks_source in SEED_DECK_SOURCES:
             _delete_removed_duelist_decks(cursor, duelist_id_by_key,decks_source)
 
         deck_id_by_duelist_and_key = _load_duelist_deck_ids(cursor)
 
-        all_card_names = _collect_all_card_names(all_deck_sources)
+        all_card_names = _collect_all_card_names(SEED_DECK_SOURCES)
         card_id_by_name = _find_card_ids_by_name(cursor, all_card_names, base_language_code_for_lookup, )
 
         all_rows_with_id: list[tuple[int, int, int]] = []
         all_rows_with_name: list[tuple[int, str, int]] = []
 
-        for decks_source, _deck_category_keys in SEED_DECK_SOURCES:
+        for decks_source in SEED_DECK_SOURCES:
             rows_with_id, rows_with_name = _build_deck_content_rows(
                 duelist_id_by_key,
                 deck_id_by_duelist_and_key,
@@ -337,7 +334,7 @@ def populate_decks(base_language_code_for_lookup: str = "en") -> None:
 
         _upsert_deck_contents(cursor, all_rows_with_id, all_rows_with_name)
 
-        for decks_source, _deck_category_keys in SEED_DECK_SOURCES:
+        for decks_source in SEED_DECK_SOURCES:
             _delete_removed_deck_contents(
                 cursor,
                 duelist_id_by_key,
