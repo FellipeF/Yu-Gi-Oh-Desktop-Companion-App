@@ -296,8 +296,8 @@ DECK_CATEGORY_TRANSLATIONS = {
         "pt": "Tiroteio no Cemitério",
     },
     "gate_1": {
-            "en": "Gate 1",
-            "pt": "Portão 1",
+        "en": "Gate 1",
+        "pt": "Portão 1",
     },
     "gate_2": {
         "en": "Gate 2",
