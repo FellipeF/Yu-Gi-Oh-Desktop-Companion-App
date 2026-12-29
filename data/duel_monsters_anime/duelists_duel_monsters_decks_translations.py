@@ -3174,5 +3174,10 @@ DUELISTS_DECKS_KEYS_DUEL_MONSTERS = {
             "en": "Disciples and Magician Girls",
             "pt": "Discípulos e Pequenas Magas",
         },
+        "gx_replica": {
+            "en": "GX / Replica",
+            "pt": "GX / Réplica",
+        },
+
     },
 }

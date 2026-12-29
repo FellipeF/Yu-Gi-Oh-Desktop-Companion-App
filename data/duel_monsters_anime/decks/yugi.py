@@ -502,7 +502,7 @@ YUGI_DECKS = {
         ("Thousand Knives", 1),
         ("Dark Renewal", 1),
     ],
-    "GX / Replica": [
+    "gx_replica": [
         ("Dark Magician", 1),
         ("Archfiend of Gilfer", 1),
         ("Catapult Turtle", 1),
@@ -781,7 +781,7 @@ YUGI_DECKS = {
         ("Fit of Rage [M]", 1),
         ("Sand Fortress [M]", 1),
     ],
-    "Yu-Gi-Oh! R": [
+    "yu_gi_oh_r": [
         ("Dark Red Enchanter", 1),
         ("Toy Magician", 1),
         ("Toy Soldier", 1),
@@ -796,7 +796,7 @@ YUGI_DECKS = {
         ("Fit of Rage [M]", 1),
         ("Sand Fortress [M]", 1),
     ],
-    "Novel": [
+    "novel": [
         ("Baby Dragon", 1),
         ("Beaver Warrior", 1),
         ("Buster Blader", 1),
@@ -890,7 +890,7 @@ YUGI_DECKS = {
         ("Mirror Force", 1),
         ("Nutrient Z", 1),
     ],
-    "Jump Festa 2021": [
+    "jump_festa_2021": [
         ("Dark Magician", 1),
         ("Dark Magician Girl", 1),
         ("Electromagnetic Turtle", 1),

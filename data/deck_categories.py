@@ -343,6 +343,10 @@ DECK_CATEGORY_TRANSLATIONS = {
         "en": "Justice Strikes Back!!",
         "pt": "A Justiça Contra-Ataca!!",
     },
+    "jump_festa_2021": {
+        "en": "Jump Festa 2021",
+        "pt": "Jump Festa 2021",
+    },
 }
 
 DECK_CATEGORY_KEYS = list(DECK_CATEGORY_TRANSLATIONS)
