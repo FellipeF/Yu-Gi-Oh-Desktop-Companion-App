@@ -577,10 +577,6 @@ DUELISTS_DECKS_KEYS_DUEL_MONSTERS = {
             "en": "Beyond the Grave",
             "pt": "Além da Cova",
         },
-        "beyond_the_grave_2": {
-            "en": "Beyond the Grave (2)",
-            "pt": "Além da Cova (2)",
-        },
         "spellbook_prophecy": {
             "en": "Spellbook Prophecy",
             "pt": "Profecia do Livro de Magia",

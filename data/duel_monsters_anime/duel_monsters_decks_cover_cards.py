@@ -242,7 +242,6 @@ DUEL_MONSTERS_DECK_COVER_CARDS = {
         "exchange_of_the_spirit": 16268841,
         "alluring_tactics": 67775894,
         "beyond_the_grave": 16435215,
-        "beyond_the_grave_2": 84968490,
         "spellbook_prophecy": 92918648,
         "grave_fairy": 97268402,
         "lightsworn": 44178886,
