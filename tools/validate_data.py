@@ -10,6 +10,8 @@ from database.seed.seed_decks import SEED_DECK_SOURCES, DECK_COVER_CARDS_BY_ANIM
 from database.seed.seed_duelists import SEED_DUELIST_SOURCES
 from database.seed.seed_decks_translations import SEED_DECK_TRANSLATION_SOURCES
 
+from tools.deck_comparator import find_duplicate_duelist_decks
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 SUPPORTED_LANGUAGES = ("en", "pt")
 KEY_PATTERN = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)*")
@@ -123,6 +125,36 @@ def validate_cover_cards(deck_keys: set[tuple[str,str]], ) -> list[str]:
 
     return errors
 
+def validate_unique_cover_cards(deck_keys: set[tuple[str, str]]) -> list[str]:
+    warnings = []
+    for duelist_key, covers in sorted(DECK_COVER_CARDS_BY_ANIME.items()):
+        decks_by_cover = {}
+        for deck_key, cover_card in covers.items():
+            if (duelist_key, deck_key) not in deck_keys:
+                continue
+            if not cover_card:
+                continue
+            decks_by_cover.setdefault(cover_card, []).append(deck_key)
+
+        for cover_card, decks in decks_by_cover.items():
+            if len(decks) > 1:
+                warnings.append(
+                    f"{duelist_key} / {cover_card} "
+                    f"({len(decks)} decks): "
+                    f"{', '.join(decks)}"
+                )
+
+    return warnings
+
+def validate_missing_cover_cards(deck_keys: set[tuple[str, str]]) -> list[str]:
+    warnings = []
+    for duelist_key, deck_key in sorted(deck_keys):
+        covers = DECK_COVER_CARDS_BY_ANIME.get(duelist_key, {})
+        if not covers.get(deck_key):
+            warnings.append(f"{duelist_key} / {deck_key}")
+
+    return warnings
+
 def print_report(title: str, issues: list[str], severity: str = "WARNING", ) -> None:
     if not issues:
         print(f"[OK] {title}")
@@ -146,6 +178,9 @@ def main() -> int:
     category_warnings = validate_categories()
     (orphan_translations, redundant_translations, missing_translations) = validate_translations(unique_deck_keys)
     cover_errors = validate_cover_cards(unique_deck_keys)
+    duplicate_decks = find_duplicate_duelist_decks(SEED_DECK_SOURCES)
+    duplicate_covers = validate_unique_cover_cards(unique_deck_keys)
+    missing_covers = validate_missing_cover_cards(unique_deck_keys)
 
     print_report("Duplicate dictionary keys", duplicate_keys, "ERROR")
     print_report("Duelist registrations", duelist_errors, "ERROR")
@@ -156,9 +191,12 @@ def main() -> int:
     print_report("Redundant translations", redundant_translations)
     print_report("Missing translations", missing_translations)
     print_report("Orphan cover cards", cover_errors, "ERROR")
+    print_report("Duplicate deck contents", duplicate_decks)
+    print_report("Duplicate cover cards", duplicate_covers)
+    print_report("Missing cover cards", missing_covers)
 
     total_errors = sum(map(len, (duplicate_keys, duelist_errors, deck_errors, orphan_translations, cover_errors)))
-    total_warnings = sum(map(len, (category_warnings, non_standard_keys, redundant_translations, missing_translations)))
+    total_warnings = sum(map(len, (category_warnings, non_standard_keys, redundant_translations, missing_translations, duplicate_decks, duplicate_covers, cover_errors)))
 
     print("-" * 60)
     print(f"Duelists: {len(set(duelist_keys))}")
