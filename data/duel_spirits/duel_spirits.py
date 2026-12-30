@@ -27,4 +27,5 @@ DUEL_SPIRITS = [
     ("neo_spacian_air_hummingbird", "images/duelists/duel_spirits/neo_spacian_air_hummingbird.png", None),
     ("neo_spacian_grand_mole", "images/duelists/duel_spirits/neo_spacian_grand_mole.png", None),
     ("sky_scout", "images/duelists/duelist_placeholder.png", None),
+    ("neo_spacian_dark_panther", "images/duelists/duelist_placeholder.png", None),
 ]

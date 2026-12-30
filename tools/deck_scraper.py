@@ -113,7 +113,7 @@ def print_decks(decks: Decks) -> None:
 
         for card, qty in card_list:
             safe_card = json.dumps(card, ensure_ascii=False)
-            print(f"        {safe_card}, {qty},")
+            print(f"        ({safe_card}, {qty}),")
 
         print("     ],")
     print("}")

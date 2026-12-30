@@ -256,6 +256,7 @@ ui_text = {
         "neo_spacian_air_hummingbird": "Neo-Spacian Air Hummingbird",
         "neo_spacian_grand_mole": "Neo-Spacian Grand Mole",
         "sky_scout": "Sky Scout",
+        "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
         # ================================
         #  DUELISTS - GX
         # ================================
@@ -318,7 +319,6 @@ ui_text = {
         "ishiki_erishi": "Ishiki Erishi",
         "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
-        "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
         "franz": "Franz",
         "mathmatica": "Mathmatica",
         "mr_huffington": "Mr. Huffington",
@@ -608,6 +608,7 @@ ui_text = {
         "ojama_trio": "Trio Ojama",
         "neo_spacian_air_hummingbird": "Beija-flor do Ar Neoespacial",
         "neo_spacian_grand_mole": "Grande Toupeira Neoespacial",
+        "neo_spacian_dark_panther": "Pantera Negra Neoespacial",
         # ================================
         #  DUELISTS - GX
         # ================================
@@ -670,7 +671,6 @@ ui_text = {
         "ishiki_erishi": "Ishiki Erishi",
         "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
-        "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
         "franz": "Franz",
         "mathmatica": "Mathmatica",
         "mr_huffington": "Mr. Huffington",

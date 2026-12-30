@@ -255,6 +255,12 @@ DUEL_SPIRITS_DECKS_KEYS = {
             "pt": "Cura do Beija-Flor"
         },
     },
+    "neo_spacian_dark_panther": {
+        "storm_and_impulse": {
+            "en": "Storm and Impulse",
+            "pt": "Tempestade e Impulso",
+        },
+    },
     "neo_spacian_grand_mole": {
         "under_1000": {
             "en": "Under 1000",
