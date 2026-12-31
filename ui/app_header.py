@@ -26,7 +26,7 @@ class AppHeader(tk.Frame):
             padx=2,
             pady=0,
             cursor="hand2",
-            command=self.controller.go_back,
+            command=self.controller.go_home,
             relief="flat",
             bd=0,
             highlightthickness=0

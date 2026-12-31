@@ -161,13 +161,6 @@ class CustomDecksFrame(tk.Frame):
         self.add_tooltip(self.export_button, self.controller.t("export_deck"))
         self.add_tooltip(self.delete_button, self.controller.t("delete_deck"))
 
-        self.return_button = tk.Button(
-            self,
-            font=("Tahoma", 12),
-            command=lambda: self.return_home_screen()
-        )
-        self.return_button.pack(pady=10)
-
         self.refresh_ui()
 
     def get_visible_decks(self):
@@ -370,8 +363,6 @@ class CustomDecksFrame(tk.Frame):
         self.add_tooltip(self.import_button, self.controller.t("import_deck"))
         self.add_tooltip(self.export_button, self.controller.t("export_deck"))
         self.add_tooltip(self.delete_button, self.controller.t("delete_deck"))
-
-        self.return_button.config(text=self.controller.t("return"))
 
         # For the used column
         self.load_user_decks()

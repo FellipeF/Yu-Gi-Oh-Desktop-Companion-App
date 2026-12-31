@@ -125,10 +125,11 @@ class App(tk.Tk):
         docs_path = resource_path("docs/CCF.html")
         webbrowser.open(Path(docs_path).resolve().as_uri())
 
-    def go_back(self):
+    def go_home(self):
         if self.current_frame_name in ("HomeFrame", "LoadingFrame"):
             return
 
+        self.get_frame("HomeFrame").refresh_ui() #For updating user decks count
         self.show_frame("HomeFrame")
 
     def create_main_container(self):
