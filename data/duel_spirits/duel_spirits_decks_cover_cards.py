@@ -68,6 +68,17 @@ DUEL_SPIRITS_DECKS_COVER_CARDS = {
         "break_the_seal": 33396948,
         "lets_go_exo": 12600382,
     },
+    "gravekeepers_assailant": {
+        "gravekeepers": 30450531,
+        "royal_guard": 26084285,
+        "royal_axe": 37101832,
+        "royal_fury": "06214884",
+        "royal_trial": 12923641,
+        "gravekeepers_fist": 25262697,
+        "gravekeepers_talon": "24317029",
+        "gravekeepers_sword": 17393207,
+        "gravekeepers_artillery": 93554166,
+    },
     "goblin_elite_attack_force": {
         "no_weaklings": 85306040,
         "goblical_parade": 18590133,

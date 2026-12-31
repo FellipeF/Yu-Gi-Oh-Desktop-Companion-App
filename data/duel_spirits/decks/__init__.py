@@ -10,6 +10,7 @@ from data.duel_spirits.decks.elemental_hero_flame_wingman import ELEMENTAL_HERO_
 from data.duel_spirits.decks.elemental_hero_neos import ELEMENTAL_HERO_NEOS_DECKS
 from data.duel_spirits.decks.exodia_the_forbidden_one import EXODIA_THE_FORBIDDEN_ONE_DECKS
 from data.duel_spirits.decks.goblin_elite_attack_force import GOBLIN_ELITE_ATTACK_FORCE_DECKS
+from data.duel_spirits.decks.gravekeepers_assailant import GRAVEKEEPERS_ASSAILANT_DECKS
 from data.duel_spirits.decks.honest import HONEST_DECKS
 from data.duel_spirits.decks.jerry_beans_man import JERRY_BEANS_MAN_DECKS
 from data.duel_spirits.decks.kozaky import KOZAKY_DECKS
@@ -54,6 +55,7 @@ LIST_OF_DECKS_DUEL_SPIRITS = {
     "neo_spacian_grand_mole": NEO_SPACIAN_GRAND_MOLE_DECK,
     "sky_scout": SKY_SCOUT_DECK,
     "neo_spacian_dark_panther": NEO_SPACIAN_DARK_PANTHER_DECK,
+    "gravekeepers_assailant": GRAVEKEEPERS_ASSAILANT_DECKS,
 }
 
 __all__ = ["LIST_OF_DECKS_DUEL_SPIRITS"]

@@ -207,6 +207,44 @@ DUEL_SPIRITS_DECKS_KEYS = {
             "pt": "Desfile Goblínico",
         },
     },
+    "gravekeepers_assailant": {
+        "gravekeepers": {
+            "en": "Gravekeepers",
+            "pt": "Coveiros",
+        },
+        "royal_guard": {
+            "en": "Royal Guard",
+            "pt": "Guarda Real",
+        },
+        "royal_axe": {
+            "en": "Royal Axe",
+            "pt": "Machado Real",
+        },
+        "royal_fury": {
+            "en": "Royal Fury",
+            "pt": "Fúria Real",
+        },
+        "royal_trial": {
+            "en": "Royal Trial",
+            "pt": "Julgamento Real",
+        },
+        "gravekeepers_fist": {
+            "en": "Gravekeeper's Fist",
+            "pt": "Punho do Coveiro"
+        },
+        "gravekeepers_talon": {
+            "en": "Gravekeeper's Talon",
+            "pt": "Garra do Coveiro"
+        },
+        "gravekeepers_sword": {
+            "en": "Gravekeeper's Sword",
+            "pt": "Espada do Coveiro",
+        },
+        "gravekeepers_artillery": {
+            "en": "Gravekeeper's Artillery",
+            "pt": "Artilharia do Coveiro",
+        },
+    },
     "honest": {
         "truthfully_honest": {
             "en": "Truthfully Honest",

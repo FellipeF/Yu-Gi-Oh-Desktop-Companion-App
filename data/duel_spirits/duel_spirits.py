@@ -28,4 +28,5 @@ DUEL_SPIRITS = [
     ("neo_spacian_grand_mole", "images/duelists/duel_spirits/neo_spacian_grand_mole.png", None),
     ("sky_scout", "images/duelists/duelist_placeholder.png", None),
     ("neo_spacian_dark_panther", "images/duelists/duelist_placeholder.png", None),
+    ("gravekeepers_assailant", "images/duelists/duelist_placeholder.png", None),
 ]

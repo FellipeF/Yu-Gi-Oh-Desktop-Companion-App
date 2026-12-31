@@ -257,6 +257,7 @@ ui_text = {
         "neo_spacian_grand_mole": "Neo-Spacian Grand Mole",
         "sky_scout": "Sky Scout",
         "neo_spacian_dark_panther": "Neo-Spacian Dark Panther",
+        "gravekeepers_assailant": "Gravekeeper's Assailant",
         # ================================
         #  DUELISTS - GX
         # ================================
@@ -609,6 +610,7 @@ ui_text = {
         "neo_spacian_air_hummingbird": "Beija-flor do Ar Neoespacial",
         "neo_spacian_grand_mole": "Grande Toupeira Neoespacial",
         "neo_spacian_dark_panther": "Pantera Negra Neoespacial",
+        "gravekeepers_assailant": "Assaltante do Coveiro",
         # ================================
         #  DUELISTS - GX
         # ================================
