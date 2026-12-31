@@ -422,31 +422,45 @@ class CustomDecksFrame(tk.Frame):
 
         self.selected_deck_id = int(selection[0])
 
-    def create_new_deck(self):
+    def request_deck_name(self, title_key: str, prompt_key: str = "enter_deck_name", initial_value: str = "") -> str | None:
         deck_name = simpledialog.askstring(
-            self.controller.t("new_deck"),
-            self.controller.t("enter_deck_name"),
+            self.controller.t(title_key),
+            self.controller.t(prompt_key),
+            initialvalue=initial_value,
             parent=self
         )
 
-        if not deck_name:
-            return
+        if deck_name is None:
+            return None
 
         deck_name = deck_name.strip()
-
         if not deck_name:
+            messagebox.showwarning(self.controller.t(title_key), self.controller.t("empty_deck_name"), parent=self)
+            return None
+
+        return deck_name
+
+    def select_deck(self, deck_id: int) -> None:
+        item_id = str(deck_id)
+        if not self.tree.exists(item_id):
+            return
+
+        self.tree.selection_set(item_id)
+        self.tree.focus(item_id)
+        self.tree.see(item_id)
+
+        self.selected_deck_id = deck_id
+
+    def create_new_deck(self):
+        deck_name = self.request_deck_name("new_deck")
+
+        if deck_name is None:
             return
 
         try:
             new_deck_id = create_user_deck(deck_name)
-
             self.load_user_decks()
-
-            self.tree.selection_set(str(new_deck_id))
-            self.tree.focus(str(new_deck_id))
-            self.tree.see(str(new_deck_id))
-            self.selected_deck_id = new_deck_id
-
+            self.select_deck(new_deck_id)
         except Exception as e:
             self.treat_exception(e)
 
@@ -473,10 +487,10 @@ class CustomDecksFrame(tk.Frame):
             return
 
         try:
-            update_user_deck_used_flag(self.selected_deck_id, new_used)
-            values = list(item["values"])
-            values[2] = "✅" if new_used else "⬜"
-            self.tree.item(item_id, values=values)
+            deck_id = self.selected_deck_id
+            update_user_deck_used_flag(deck_id, new_used)
+            self.load_user_decks()
+            self.select_deck(deck_id)
         except Exception as e:
             self.treat_exception(e)
 
@@ -514,34 +528,27 @@ class CustomDecksFrame(tk.Frame):
             self.treat_exception(e)
 
     def rename_selected_deck(self):
-        if not self.selected_deck_id:
+        if self.selected_deck_id is None:
             return
 
-        item_id = str(self.selected_deck_id)
+        deck_id = self.selected_deck_id
+        item_id = str(deck_id)
+
+        if not self.tree.exists(item_id):
+            return
+
         item = self.tree.item(item_id)
         current_name = item["values"][0]
 
-        new_name = simpledialog.askstring(
-            self.controller.t("rename_deck"),
-            self.controller.t("enter_deck_name"),
-            initialvalue=current_name,
-            parent=self
-        )
+        new_name = self.request_deck_name(title_key="rename_deck", initial_value=current_name)
 
-        if not new_name:
-            return
-
-        new_name = new_name.strip()
-
-        if not new_name or new_name == current_name:
+        if new_name is None or new_name == current_name:
             return
 
         try:
-            rename_user_deck(self.selected_deck_id, new_name)
-
-            values = list(item["values"])
-            values[0] = new_name
-            self.tree.item(item_id, values=values)
+            rename_user_deck(deck_id, new_name)
+            self.load_user_decks()
+            self.select_deck(deck_id)
 
         except Exception as e:
             self.treat_exception(e)
@@ -561,10 +568,10 @@ class CustomDecksFrame(tk.Frame):
         title = self.controller.t("deck_notes").format(deck_name=deck_name)
 
         window = tk.Toplevel(self)
+        window.withdraw()
+
         window.title(title)
         window.transient(self)
-        center_screen(window, 600, 420)
-        window.grab_set()
 
         # Doing a container and scrollbar made it quite invisible, leaving it as ScrolledText instead
         text_widget = ScrolledText(window, wrap="word", font=("Tahoma", 11), undo=True)
@@ -637,11 +644,14 @@ class CustomDecksFrame(tk.Frame):
         save_button = tk.Button(buttons_frame, text=self.controller.t("save"), command=save_notes)
         save_button.pack(side="right", padx=(5,0))
 
-        cancel_button = tk.Button(buttons_frame, text=self.controller.t("cancel"), command=window.destroy)
+        cancel_button = tk.Button(buttons_frame, text=self.controller.t("cancel"), command=on_close)
         cancel_button.pack(side="right")
 
         window.protocol("WM_DELETE_WINDOW", on_close)
         window.bind("<Control-s>", lambda event: save_notes())
+        center_screen(window, 600, 420)
+        window.deiconify()
+        window.grab_set()
         text_widget.focus_set()
 
     def open_selected_deck(self, event=None):

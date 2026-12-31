@@ -129,6 +129,7 @@ ui_text = {
         "confirm_operation": "Confirm operation",
         "confirm_mark_deck_as_used": 'Do you want to mark the deck "{deck_name}" as used?',
         "confirm_mark_deck_as_unused": 'Do you want to mark the deck "{deck_name}" as not used?',
+        "empty_deck_name": "The deck name cannot be empty.",
         # ================================
         #  UI
         # ================================
@@ -482,6 +483,7 @@ ui_text = {
         "confirm_operation": "Confirmar operação",
         "confirm_mark_deck_as_used": 'Deseja marcar o deck "{deck_name}" como usado?',
         "confirm_mark_deck_as_unused": 'Deseja marcar o deck "{deck_name}" como não usado?',
+        "empty_deck_name": "Nome do deck não pode ser vazio.",
         # ================================
         #  UI
         # ================================
