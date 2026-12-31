@@ -39,6 +39,12 @@ OTHER_DUELISTS_DECKS_KEYS = {
             "pt": "Conto de Fadas",
         },
     },
+    "reginald_van_howell": {
+        "warrior": {
+            "en": "Warrior",
+            "pt": "Guerreiro"
+        },
+    },
     "rick": {
         "dragons": {
             "en": "Dragons",

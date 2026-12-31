@@ -34,6 +34,9 @@ OTHER_DUELISTS_DECKS_COVER_CARDS = {
     "leon_von_schroeder": {
         "fairy_tale": 72283691,
     },
+    "reginald_van_howell": {
+        "warrior": 69933858,
+    },
     "rick": {
         "dragons": 93346024,
     },

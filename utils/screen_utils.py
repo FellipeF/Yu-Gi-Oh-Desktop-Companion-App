@@ -6,7 +6,13 @@ from ctypes import wintypes
 
 from utils.resource_path import resource_path
 
-def center_screen (window, width: int, height: int) -> None:
+def center_screen (window, width: int | None = None, height: int | None = None) -> None:
+    window.update_idletasks()
+    if width is None:
+        width = window.winfo_reqwidth()
+    if height is None:
+        height = window.winfo_reqheight()
+
     left, top, right, bottom = get_screen_work_area(window)
     work_width = right - left
     work_height = bottom - top

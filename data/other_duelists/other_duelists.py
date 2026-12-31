@@ -15,4 +15,5 @@ OTHER_DUELISTS = {
     ("anger_mask", "images/duelists/other_duelists/anger_mask.webp", "other_duelist"),
     ("alien_of_light", "images/duelists/other_duelists/alien_of_light.png", "other_duelist"),
     ("belowski", "images/duelists/other_duelists/belowski.png", "other_duelist"),
+    ("reginald_van_howell", "images/duelists/duelist_placeholder.png", "other_duelist"),
 }

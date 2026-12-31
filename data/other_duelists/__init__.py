@@ -8,6 +8,7 @@ from data.other_duelists.decks.gurimo import GURIMO_DECK
 from data.other_duelists.decks.heishin import HEISHIN_DECK
 from data.other_duelists.decks.johnny_steps import JOHNNY_STEPS_DECK
 from data.other_duelists.decks.leon_von_schroeder import LEON_VON_SCHROEDER_DECK
+from data.other_duelists.decks.reginald_van_howell import REGINALD_VAN_HOWELL_DECK
 from data.other_duelists.decks.rick import RICK_DECK
 from data.other_duelists.decks.roland import ROLAND_DECK
 from data.other_duelists.decks.ventriloquist_of_the_dead import VENTRILOQUIST_DECKS
@@ -32,6 +33,7 @@ LIST_OF_DECKS_OTHER_DUELISTS = {
     "anger_mask": ANGER_MASK_DECKS,
     "alien_of_light": ALIEN_OF_LIGHT_DECK,
     "belowski": BELOWSKI_DECK,
+    "reginald_van_howell": REGINALD_VAN_HOWELL_DECK,
 }
 
 __all__ = ["LIST_OF_DECKS_OTHER_DUELISTS"]

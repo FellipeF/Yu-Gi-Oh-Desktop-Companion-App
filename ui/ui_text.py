@@ -318,7 +318,6 @@ ui_text = {
         "dimitri": "Dimitri",
         "america_uchimura": "America Uchimura",
         "ishiki_erishi": "Ishiki Erishi",
-        "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
         "franz": "Franz",
         "mathmatica": "Mathmatica",
@@ -350,6 +349,7 @@ ui_text = {
         "zigfried_von_schroeder": "Zigfried von Schroeder",
         "alien_of_light": "Alien of Light",
         "belowski": "Belowski",
+        "reginald_van_howell": "Reginald Van Howell III",
 },
     "pt": {
         #================================
@@ -610,6 +610,7 @@ ui_text = {
         "neo_spacian_air_hummingbird": "Beija-flor do Ar Neoespacial",
         "neo_spacian_grand_mole": "Grande Toupeira Neoespacial",
         "neo_spacian_dark_panther": "Pantera Negra Neoespacial",
+        "sky_scout": "Batedor Celeste",
         "gravekeepers_assailant": "Assaltante do Coveiro",
         # ================================
         #  DUELISTS - GX
@@ -671,7 +672,6 @@ ui_text = {
         "dimitri": "Dimitri",
         "america_uchimura": "America Uchimura",
         "ishiki_erishi": "Ishiki Erishi",
-        "reginald_van_howel": "Reginald Van Howel",
         "missy": "Missy",
         "franz": "Franz",
         "mathmatica": "Mathmatica",
@@ -703,7 +703,7 @@ ui_text = {
         "zigfried_von_schroeder": "Zigfried von Schroeder",
         "alien_of_light": "Alien de Luz",
         "belowski": "Belowski",
-        "sky_scout": "Batedor Celeste",
+        "reginald_van_howell": "Reginald Van Howel III",
         # ================================
         #  CARDS DETAILS TRANSLATIONS
         # ================================
