@@ -47,17 +47,7 @@ class CustomDecksFrame(tk.Frame):
             font=("Tahoma", 12, "bold")
         )
 
-        search_frame = tk.Frame(self)
-        search_frame.pack(fill="x", padx=10, pady=(0,5))
-
-        self.search_bar = SearchBar(
-            search_frame,
-            textvariable=self.search_var,
-            placeholder=self.controller.t("search_decks"),
-            on_change = self.filter_decks,
-            width=40
-        )
-        self.search_bar.pack(side="left")
+        self._create_toolbar()
 
         table_container = tk.Frame(self)
         table_container.pack(fill="both", expand=True, padx=10, pady=10)
@@ -116,43 +106,57 @@ class CustomDecksFrame(tk.Frame):
         self.tree_scroll = ttk.Scrollbar(table_container, orient="vertical", command=self.tree.yview)
         self.tree.configure(yscrollcommand=self.tree_scroll.set)
 
-        buttons_frame = tk.Frame(self)
-        buttons_frame.pack(fill="x", pady=5)
+        self.refresh_ui()
 
-        buttons_frame.columnconfigure(0, weight=1)
+    def _create_toolbar(self):
+        toolbar = tk.Frame(self)
+        toolbar.pack(fill="x", padx=10, pady=(0, 5))
 
-        right_frame = tk.Frame(buttons_frame)
-        right_frame.grid(row=0, column=1, sticky="e")
+        self.search_bar = SearchBar(
+            toolbar,
+            textvariable=self.search_var,
+            placeholder=self.controller.t("search_decks"),
+            on_change=self.filter_decks,
+            width=40
+        )
+        self.search_bar.pack(side="left")
+
+        actions_frame = tk.Frame(toolbar)
+        actions_frame.pack(side="right")
 
         self.new_button = tk.Button(
-            right_frame,
+            actions_frame,
             text="➕",
             font=("Segoe UI Emoji", 12),
-            command=self.create_new_deck
+            command=self.create_new_deck,
+            cursor="hand2"
         )
         self.new_button.pack(side="left", padx=3)
 
         self.import_button = tk.Button(
-            right_frame,
+            actions_frame,
             text="📥",
             font=("Segoe UI Emoji", 12),
-            command=self.import_deck
+            command=self.import_deck,
+            cursor="hand2"
         )
         self.import_button.pack(side="left", padx=3)
 
         self.export_button = tk.Button(
-            right_frame,
+            actions_frame,
             text="📤",
             font=("Segoe UI Emoji", 12),
-            command=self.export_deck
+            command=self.export_deck,
+            cursor="hand2"
         )
         self.export_button.pack(side="left", padx=3)
 
         self.delete_button = tk.Button(
-            right_frame,
+            actions_frame,
             text="🗑️",
             font=("Segoe UI Emoji", 12),
-            command=self.delete_selected_deck
+            command=self.delete_selected_deck,
+            cursor="hand2"
         )
         self.delete_button.pack(side="left", padx=3)
 
@@ -160,8 +164,6 @@ class CustomDecksFrame(tk.Frame):
         self.add_tooltip(self.import_button, self.controller.t("import_deck"))
         self.add_tooltip(self.export_button, self.controller.t("export_deck"))
         self.add_tooltip(self.delete_button, self.controller.t("delete_deck"))
-
-        self.refresh_ui()
 
     def get_visible_decks(self):
         search_text = self.search_bar.get_text().lower()
