@@ -38,6 +38,6 @@ def get_screen_work_area(window) -> tuple[int, int, int, int]:
         success = ctypes.windll.user32.SystemParametersInfoW(SPI_GETWORKAREA, 0 ,ctypes.byref(rect), 0)
 
         if success:
-            return (rect.left, rect.top, rect.right, rect.bottom)
+            return rect.left, rect.top, rect.right, rect.bottom
 
-        return (0, 0, window.winfo_screenwidth(), window.winfo_screenheight())
+    return 0, 0, window.winfo_screenwidth(), window.winfo_screenheight()
