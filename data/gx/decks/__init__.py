@@ -26,6 +26,7 @@ from data.gx.decks.thelonious_viper import THELONIOUS_VIPER_DECKS
 from data.gx.decks.torrey import TORREY_DECKS
 from data.gx.decks.trueman import TRUEMAN_DECKS
 from data.gx.decks.tyranno_hassleberry import TYRANNO_HASLEBERRY_DECKS
+from data.gx.decks.vellian_crowler import VELLIAN_CROWLER_DECKS
 from data.gx.decks.zane_truesdale import ZANE_TRUESDALE_DECKS
 
 LIST_OF_DECKS_GX = {
@@ -58,6 +59,7 @@ LIST_OF_DECKS_GX = {
     "tania": TANIA_DECKS,
     "fonda_fontaine": FONDA_FONTAINE_DECKS,
     "zane_truesdale": ZANE_TRUESDALE_DECKS,
+    "vellian_crowler": VELLIAN_CROWLER_DECKS,
 }
 
 __all__ = ["LIST_OF_DECKS_GX"]

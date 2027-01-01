@@ -27,6 +27,8 @@ DUELISTS_GX = [
     ("chazz_princeton", "images/duelists/gx/chazz_princeton.png", "gx"),
     ("tania", "images/duelists/gx/tania.png", "gx"),
     ("fonda_fontaine", "images/duelists/gx/fonda_fontaine.png", "gx"),
+    ("zane_truesdale", "images/duelists/duelist_placeholder.png", "gx"),
+    ("vellian_crowler", "images/duelists/duelist_placeholder.png", "gx"),
     # =========================
     # TODO: Below
     # =========================
@@ -34,8 +36,6 @@ DUELISTS_GX = [
     ("syrus_truesdale", "images/duelists/duelist_placeholder.png", "gx"),
     ("alexis_rhodes", "images/duelists/duelist_placeholder.png", "gx"),
     ("bastion_misawa", "images/duelists/duelist_placeholder.png", "gx"),
-    ("zane_truesdale", "images/duelists/duelist_placeholder.png", "gx"),
-    ("vellian_crowler", "images/duelists/duelist_placeholder.png", "gx"),
     ("blair_flannigan", "images/duelists/duelist_placeholder.png", "gx"),
     ("pharaoh", "images/duelists/duelist_placeholder.png", "gx"),
     ("sheppard", "images/duelists/duelist_placeholder.png", "gx"),

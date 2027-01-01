@@ -1875,6 +1875,168 @@ DUELISTS_DECKS_KEYS_GX = {
             "pt": "Evolução Dino",
         },
     },
+    "vellian_crowler": {
+        "ancient_gear": {
+            "en": "Ancient Gear",
+            "pt": "Mecanismo Antigo",
+        },
+        "ancient_gear_2": {
+            "en": "Ancient Gear (2)",
+            "pt": "Mecanismo Antigo (2)",
+        },
+        "dr_vellian": {
+            "en": "Dr. Vellian",
+            "pt": "Dr. Vellian",
+        },
+        "rusted_gears": {
+            "en": "Rusted Gears",
+            "pt": "Mecanismos Enferrujados",
+        },
+        "weathered_gears": {
+            "en": "Weathered Gears",
+            "pt": "Mecanismos Desgastados",
+        },
+        "mechanized_gears": {
+            "en": "Mechanized Gears",
+            "pt": "Mecanismos Mecanizados",
+        },
+        "dark_age_gears": {
+            "en": "Dark Age Gears",
+            "pt": "Mecanismos da Era Sombria"
+        },
+        "ultimate_gears": {
+            "en": "Ultimate Gears",
+            "pt": "Mecanismos Supremos"
+        },
+        "ancient_science": {
+            "en": "Ancient Science",
+            "pt": "Ciência Antiga",
+        },
+        "private_tutoring_from_the_best": {
+            "en": "Private Tutoring from the Best",
+            "pt": "Tutoria Particular do Melhor",
+        },
+        "entrance_exam_1": {
+            "en": "Entrance Exam #1",
+            "pt": "Prova de Admissão #1",
+        },
+        "entrance_exam_2": {
+            "en": "Entrance Exam #2",
+            "pt": "Prova de Admissão #2",
+        },
+        "ancient_golem": {
+            "en": "Ancient Golem",
+            "pt": "Golem Antigo",
+        },
+        "an_ancient_gear": {
+            "en": "An Ancient Gear",
+            "pt": "Um Mecanismo Antigo",
+        },
+        "an_ancient_gear_2": {
+            "en": "An Ancient Gear (2)",
+            "pt": "Um Mecanismo Antigo (2)",
+        },
+        "ancient_gears_explode": {
+            "en": "Ancient Gears Explode",
+            "pt": "Mecanismos Antigos, Explodam",
+        },
+        "ancient_gear_rebuilt": {
+            "en": "Ancient Gear Rebuilt",
+            "pt": "Mecanismo Antigo Reconstruído",
+        },
+        "gadjiltron": {
+            "en": "Gadjiltron",
+            "pt": "Gadjiltron",
+        },
+        "ancient_strategies": {
+            "en": "Ancient Strategies",
+            "pt": "Estratégias Antigas",
+        },
+        "ancient_intelligence": {
+            "en": "Ancient Intelligence",
+            "pt": "Inteligência Antiga",
+        },
+        "watch_and_learn": {
+            "en": "Watch and Learn",
+            "pt": "Observe e Aprenda",
+        },
+        "excellent_gadget": {
+            "en": "Excellent Gadget",
+            "pt": "Dispositivo Excelente",
+        },
+        "skill_leader_beginner": {
+            "en": "Skill Leader (Beginner)",
+            "pt": "Líder de Habilidade (Iniciante)",
+        },
+        "skill_leader_intermediate": {
+            "en": "Skill Leader (Intermediate)",
+            "pt": "Líder de Habilidade (Intermediário)",
+        },
+        "skill_leader_advanced": {
+            "en": "Skill Leader (Advanced)",
+            "pt": "Líder de Habilidade (Avançado)",
+        },
+        "future_chancellor": {
+            "en": "Future Chancellor",
+            "pt": "Futuro Chanceler",
+        },
+        "medieval_murk": {
+            "en": "Medieval Murk",
+            "pt": "Escuridão Medieval",
+        },
+        "tic_toc_gears": {
+            "en": "Tic-Toc Gears",
+            "pt": "Mecanismos Tic-Toc",
+        },
+        "middle_ages": {
+            "en": "Middle Ages",
+            "pt": "Era Média",
+        },
+        "dark_ages": {
+            "en": "Dark Ages",
+            "pt": "Era das Trevas",
+        },
+        "ancient_power": {
+            "en": "Ancient Power",
+            "pt": "Poder Antigo",
+        },
+        "duel_exam_administrator": {
+            "en": "Duel Exam Adminstrator",
+            "pt": "Administrador das Provas de Duelo",
+        },
+        "teacher_loyalty": {
+            "en": "Teacher Loyalty",
+            "pt": "Lealdade de Professor",
+        },
+        "medieval_black_notes": {
+            "en": "Medieval Black Notes",
+            "pt": "Anotações Sombrias Medievais",
+        },
+        "giant_of_black_notes": {
+            "en": "Giant of Black Notes",
+            "pt": "Gigante das Anotações Sombrias",
+        },
+        "new_generation_of_black_notes": {
+            "en": "New Generation of Black Notes",
+            "pt": "Nova Geração de Anotações Sombrias",
+        },
+        "dragon_of_black_notes": {
+            "en": "Dragon of Black Notes",
+            "pt": "Dragão de Anotações Sombrias",
+        },
+        "entrance_exam": {
+            "en": "Entrance Exam",
+            "pt": "Prova de Admissão",
+        },
+        "middle_term_exam": {
+            "en": "Middle-Term Exam",
+            "pt": "Prova de Meio Período",
+        },
+        "graduation_exam": {
+            "en": "Graduation Exam",
+            "pt": "Prova de Graduação",
+        },
+    },
     "zane_truesdale": {
         "cyber_art": {
             "en": "Cyber Art",
