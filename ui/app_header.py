@@ -6,20 +6,34 @@ class AppHeader(tk.Frame):
 
         self.controller = controller
 
-        self._create_home_button()
+        self._create_navigation_buttons()
         self._create_language_menu()
         self._create_action_buttons()
 
-    def _create_home_button(self):
+    def _create_navigation_buttons(self):
         self.left_header = tk.Frame(self)
         self.left_header.pack(side="left")
 
-        self.home_container = tk.Frame(self.left_header, width=44, height=36)
-        self.home_container.pack(side="left", padx=(4, 2))
-        self.home_container.pack_propagate(False)
+        self.navigation_container = tk.Frame(self.left_header, width=88, height=36)
+        self.navigation_container.pack(side="left", padx=(4, 2))
+        self.navigation_container.pack_propagate(False)
+
+        self.back_button = tk.Button(
+            self.navigation_container,
+            text="←",
+            font=("Segoe UI Symbol", 17),
+            width=2,
+            padx=2,
+            pady=0,
+            cursor="hand2",
+            command=self.controller.go_back,
+            relief="flat",
+            bd=0,
+            highlightthickness=0
+        )
 
         self.home_button = tk.Button(
-            self.home_container,
+            self.navigation_container,
             text="⌂",
             font=("Segoe UI Symbol", 17),
             width=2,
@@ -77,12 +91,17 @@ class AppHeader(tk.Frame):
         self.whats_new_button.config(state="normal" if enabled else "disabled")
 
     def update_navigation(self, frame_name):
+        self.back_button.pack_forget()
+        self.home_button.pack_forget()
+
         if frame_name in ("HomeFrame", "LoadingFrame"):
-            self.home_button.pack_forget()
             return
 
-        if not self.home_button.winfo_manager():
-            self.home_button.pack(fill="both", expand=True)
+        self.home_button.pack(side="right", fill="y")
+        parent_frame = self.controller.get_parent_frame(frame_name)
+
+        if parent_frame is not None:
+            self.back_button.pack(side="right", fill="y")
 
     def refresh_ui(self):
         self.language_label.config(text=self.controller.t("language"))

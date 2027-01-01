@@ -57,6 +57,7 @@ ui_text = {
         "search_duel_spirit": "Search Duel Spirit",
         "select_duel_spirit": "Select Duel Spirit",
         "other_duelists": "Other Duelists",
+        "no_duelist_found": "No duelist found.",
         # ================================
         #  DUELISTS DETAILS FRAME
         # ================================
@@ -411,6 +412,7 @@ ui_text = {
         "search_duel_spirit": "Procurar Espírito de Duelo",
         "select_duel_spirit": "Selecionar Espírito de Duelo",
         "other_duelists": "Outros Duelistas",
+        "no_duelist_found": "Nenhum duelista encontrado.",
         # ================================
         #  DUELISTS DETAILS FRAME
         # ================================

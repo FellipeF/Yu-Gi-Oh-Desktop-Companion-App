@@ -47,6 +47,11 @@ from services.app_update import AppUpdater
 from utils.screen_utils import set_window_icon, center_screen
 
 class App(tk.Tk):
+    PARENT_FRAMES = {
+        "DuelSpiritsFrame": "DuelistsFrame",
+        "OtherDuelistsFrame": "DuelistsFrame",
+    }
+
     def __init__(self):
         super().__init__()
 
@@ -131,6 +136,16 @@ class App(tk.Tk):
 
         self.get_frame("HomeFrame").refresh_ui() #For updating user decks count
         self.show_frame("HomeFrame")
+
+    def get_parent_frame(self, frame_name: str) -> str | None:
+        return self.PARENT_FRAMES.get(frame_name)
+
+    def go_back(self):
+        parent_frame = self.get_parent_frame(self.current_frame_name)
+        if parent_frame is None:
+            return
+
+        self.show_frame(parent_frame)
 
     def create_main_container(self):
         self.container = tk.Frame(self)

@@ -5,7 +5,6 @@ from dataclasses import dataclass
 from PIL import Image, ImageTk
 from time import perf_counter
 
-from utils.resource_path import resource_path
 from utils.search_bar import SearchBar
 
 logger = logging.getLogger(__name__)
@@ -18,14 +17,24 @@ class NavigationItem:
     display_count: int | None = None #How many Duel Spirits are there
 
 class DuelistMosaicFrame(tk.Frame):
+    COLUMNS = 4
+    DUELISTS_PER_PAGE = 8
+    CELL_WIDTH = 240
+    CELL_HEIGHT = 335
+    IMAGE_WIDTH = 210
+    IMAGE_HEIGHT = 240
+    IMAGE_MAX_SIZE = (210, 210)
+    IMAGE_BACKGROUND = (235, 235, 235, 255)
+    CELL_BACKGROUND = "#dcdcdc"
+    CELL_BORDER_COLOR = "#b0b0b0"
+
     def __init__(
         self,
         parent,
         controller,
         title_key,
         search_placeholder_key,
-        return_frame,
-        duelists_per_page=8
+        duelists_per_page=DUELISTS_PER_PAGE
     ):
         super().__init__(parent)
 
@@ -33,28 +42,32 @@ class DuelistMosaicFrame(tk.Frame):
 
         self.title_key = title_key
         self.search_placeholder_key = search_placeholder_key
-        self.return_frame = return_frame
 
         self.all_duelists = [] # From database
         self.duelists = [] # Final visible mosaic (DB + Navigation)
 
-        self.search_var = tk.StringVar()
+        self.search_var = tk.StringVar(master=self)
         self.last_search_text = ""
 
         self.current_page = 0
         self.duelists_per_page = duelists_per_page
 
-        self.header_container = tk.Frame(self)
-        self.header_container.pack(fill="x",padx=10,pady=(10, 5))
+        self._create_header()
+        self._create_mosaic_container()
+        self._create_footer()
 
-        self.title_label = tk.Label(self.header_container,font=("Arial", 16))
+    def _create_header(self):
+        self.header_container = tk.Frame(self)
+        self.header_container.pack(fill="x", padx=10, pady=(10, 5))
+
+        self.title_label = tk.Label(self.header_container, font=("Arial", 16))
         self.title_label.pack(pady=(0, 10))
 
         self.top_bar = tk.Frame(self.header_container)
         self.top_bar.pack(fill="x")
 
         self.search_container = tk.Frame(self.top_bar)
-        self.search_container.pack(side="left",anchor="w")
+        self.search_container.pack(side="left", anchor="w")
 
         self.search_bar = SearchBar(
             self.search_container,
@@ -68,43 +81,51 @@ class DuelistMosaicFrame(tk.Frame):
 
         self.search_bar.pack(side="left")
 
-        self.container = tk.Frame(self,width=self.controller.app_width,height=505)
+    def _create_mosaic_container(self):
+        self.container = tk.Frame(self, width=self.controller.app_width, height=505)
 
-        self.container.pack(fill="both",expand=True)
+        self.container.pack(fill="both", expand=True)
 
         self.container.pack_propagate(False)
 
-        for column in range(4):
-            self.container.columnconfigure(column,weight=1,uniform="col")
+        for column in range(self.COLUMNS):
+            self.container.columnconfigure(column, weight=1, uniform="col")
 
+    def _create_footer(self):
         self.footer = tk.Frame(self)
-        self.footer.pack(side="bottom",fill="x")
+        self.footer.pack(side="bottom", fill="x", pady=(5, 12))
 
-        self.footer.columnconfigure(0, weight=1)
-        self.footer.columnconfigure(1, weight=1)
-        self.footer.columnconfigure(2, weight=1)
+        pagination_frame = tk.Frame(self.footer)
+        pagination_frame.pack(anchor="center")
 
         self.prev_button = tk.Button(
-            self.footer,
+            pagination_frame,
             text="←",
             font=("Tahoma", 12),
+            width=4,
+            cursor="hand2",
             command=self.prev_page
         )
+        self.prev_button.pack(side="left", padx=8)
 
-        self.prev_button.grid(row=0,column=0,sticky="w",padx=20)
-
-        self.return_button = tk.Button(self.footer,font=("Tahoma", 12),command=self.return_to_previous_frame)
-
-        self.return_button.grid(row=0,column=1,pady=2)
+        self.page_label = tk.Label(
+            pagination_frame,
+            text="0 / 0",
+            font=("Tahoma", 12, "bold"),
+            width=10,
+            anchor="center",
+        )
+        self.page_label.pack(side="left")
 
         self.next_button = tk.Button(
-            self.footer,
+            pagination_frame,
             text="→",
             font=("Tahoma", 12),
+            width=4,
+            cursor="hand2",
             command=self.next_page
         )
-
-        self.next_button.grid(row=0,column=2,sticky="e",padx=20)
+        self.next_button.pack(side="left", padx=8)
 
     def load_duelists(self):
         """
@@ -208,16 +229,22 @@ class DuelistMosaicFrame(tk.Frame):
         for widget in self.container.winfo_children():
             widget.destroy()
 
+        total_pages = self.get_total_pages()
+        self.current_page = max(0, min(self.current_page, total_pages - 1))
+
         start = self.current_page * self.duelists_per_page
         end = start + self.duelists_per_page
 
         page_duelists = self.duelists[start:end]
 
-        for index, duelist in enumerate(page_duelists):
-            row, col = divmod(index, 4)
-            self.render_duelist(duelist,row,col)
+        if not page_duelists:
+            self._render_empty_state()
+        else:
+            for index, duelist in enumerate(page_duelists):
+                row, col = divmod(index, 4)
+                self.render_duelist(duelist,row,col)
 
-        self.update_pagination_buttons()
+        self.update_pagination()
 
         if debug_enabled:
             elapsed = (perf_counter() - start_time) * 1000
@@ -228,24 +255,22 @@ class DuelistMosaicFrame(tk.Frame):
                 len(page_duelists),
                 elapsed
             )
+
     def _load_duelist_image(self, img_path: str) -> ImageTk.PhotoImage:
         debug_enabled = logger.isEnabledFor(logging.DEBUG)
 
         if debug_enabled:
             start = perf_counter()
 
-        frame_width = 210
-        frame_height = 240
-
         with Image.open(img_path) as source:
             img = source.convert("RGBA")
 
-        img.thumbnail((210, 210), Image.LANCZOS)
+        img.thumbnail((self.IMAGE_MAX_SIZE), Image.LANCZOS)
 
-        background = Image.new("RGBA",(frame_width, frame_height),(235, 235, 235, 255))
+        background = Image.new("RGBA",(self.IMAGE_WIDTH, self.IMAGE_HEIGHT),self.IMAGE_BACKGROUND)
 
-        x = (frame_width - img.width) // 2
-        y = (frame_height - img.height) // 2
+        x = (self.IMAGE_WIDTH - img.width) // 2
+        y = (self.IMAGE_HEIGHT - img.height) // 2
 
         background.paste(img, (x,y), img)
         tk_img = ImageTk.PhotoImage(background, master=self)
@@ -266,13 +291,13 @@ class DuelistMosaicFrame(tk.Frame):
 
         cell = tk.Frame(
             self.container,
-            width=240,
-            height=335,
-            bg="#dcdcdc",
-            highlightbackground="#b0b0b0",
-            highlightthickness=1
+            width=self.CELL_WIDTH,
+            height=self.CELL_HEIGHT,
+            bg=self.CELL_BACKGROUND,
+            highlightbackground=self.CELL_BORDER_COLOR,
+            highlightthickness=1,
+            cursor="hand2"
         )
-
         cell.grid(row=row,column=col, padx=25,pady=10,sticky="n")
         cell.grid_propagate(False)
 
@@ -297,12 +322,18 @@ class DuelistMosaicFrame(tk.Frame):
             cell,
             text=label_text,
             font=("Arial", 15),
-            wraplength=220,
+            wraplength=self.CELL_WIDTH - 20,
             height=4,
-            justify="center"
+            justify="center",
+            cursor="hand2"
         )
-
         name_label.pack(fill="x")
+
+        def on_click(event):
+            self.handle_duelist_click(duelist)
+
+        cell.bind("<Button-1>", on_click)
+        name_label.bind("<Button-1>", on_click)
 
     def handle_duelist_click(self, duelist):
         if self.is_navigation_duelist(duelist):
@@ -320,35 +351,47 @@ class DuelistMosaicFrame(tk.Frame):
 
         return(len(self.duelists) + self.duelists_per_page - 1) // self.duelists_per_page
 
-    def update_pagination_buttons(self):
-        has_multiple_pages = self.get_total_pages() > 1
+    def update_pagination(self):
+        total_pages = self.get_total_pages()
+        if self.duelists:
+            page_text = f"{self.current_page + 1} / {total_pages}"
+        else:
+            page_text = "0 / 0"
 
-        state = "normal" if has_multiple_pages else "disabled"
+        self.page_label.config(text=page_text)
+
+        state = "normal" if total_pages > 1 else "disabled"
 
         self.prev_button.config(state=state)
         self.next_button.config(state=state)
 
     def next_page(self):
         total_pages = self.get_total_pages()
-        self.current_page = (self.current_page + 1) % total_pages
+        if total_pages <= 1:
+            return
 
+        self.current_page = (self.current_page + 1) % total_pages
         self.render_page()
 
     def prev_page(self):
         total_pages = self.get_total_pages()
-        self.current_page = (self.current_page - 1) % total_pages
+        if total_pages <= 1:
+            return
 
+        self.current_page = (self.current_page - 1) % total_pages
         self.render_page()
 
-    def return_to_previous_frame(self):
-        self.controller.show_frame(
-            self.return_frame
+    def _render_empty_state(self):
+        empty_label = tk.Label(
+            self.container,
+            text=self.controller.t("no_duelist_found"),
+            font=("Tahoma", 14),
+            fg="#666666",
         )
+        empty_label.grid(row=0, column=0, columnspan=self.COLUMNS, pady=40)
 
     def refresh_ui(self):
         self.title_label.config(text=self.controller.t(self.title_key))
-
-        self.return_button.config(text=self.controller.t("return"))
 
         self.search_bar.placeholder = (self.controller.t(self.search_placeholder_key))
 

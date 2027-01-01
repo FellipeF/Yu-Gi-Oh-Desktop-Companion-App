@@ -15,7 +15,6 @@ class DuelistsFrame(DuelistMosaicFrame):
                          controller,
                          title_key="select_duelist",
                          search_placeholder_key="search_duelist",
-                         return_frame="HomeFrame"
                          )
 
         self.selected_media = tk.StringVar(value="all")

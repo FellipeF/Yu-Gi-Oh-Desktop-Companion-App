@@ -9,7 +9,6 @@ class DuelSpiritsFrame(DuelistMosaicFrame):
             controller,
             title_key="select_duel_spirit",
             search_placeholder_key="search_duel_spirit",
-            return_frame="DuelistsFrame"
         )
 
         self.all_duelists = self.load_duelists()

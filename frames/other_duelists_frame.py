@@ -9,7 +9,6 @@ class OtherDuelistsFrame(DuelistMosaicFrame):
             controller,
             title_key="select_duelist",
             search_placeholder_key="search_duelist",
-            return_frame="DuelistsFrame"
         )
 
         self.all_duelists = self.load_duelists()
